@@ -35,7 +35,8 @@ export default defineConfig({
   integrations: [
     tailwind({ applyBaseStyles: false }),
     sitemap({
-      filter: (page) => !/\/(404|thanks)\/?$/.test(page) && !/image-sitemap\.xml/.test(page),
+      // /lp/* are noindex paid-ad landing pages: keep them out of the sitemap.
+      filter: (page) => !/\/(404|thanks)\/?$/.test(page) && !/image-sitemap\.xml/.test(page) && !/\/lp\//.test(page),
       changefreq: 'weekly',
       lastmod: new Date(LASTMOD),
       serialize(item) {

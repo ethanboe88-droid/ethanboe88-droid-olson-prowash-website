@@ -1,0 +1,23 @@
+---
+// Landing-page logo. Uses the ORIGINAL logo file untouched; the Santa hat is a
+// separate inline-SVG overlay that only renders while christmasTheme is on.
+import { christmasTheme, businessName } from '../../data/lp/gutterGuard';
+---
+<span class="lp-logo">
+  <img
+    src="/images/logo.png"
+    alt={`${businessName} logo`}
+    width="240"
+    height="198"
+    decoding="async"
+    fetchpriority="high"
+  />
+  {christmasTheme && (
+    <svg class="lp-hat" viewBox="0 0 120 92" aria-hidden="true" focusable="false">
+      <path d="M14 70C18 38 40 12 76 10c14 0 24 8 26 22 1 10 6 22 12 34-30 8-66 10-100 4z" fill="#b3202f" />
+      <path d="M62 14c12-2 22 4 24 16-9-6-17-8-24-8z" fill="#c9303f" opacity=".55" />
+      <path d="M8 66c32 8 70 6 106-2 4 9-1 18-8 20-32 7-66 5-96-2-8-3-9-12-2-16z" fill="#fbfaf6" />
+      <circle cx="104" cy="22" r="11" fill="#fbfaf6" />
+    </svg>
+  )}
+</span>

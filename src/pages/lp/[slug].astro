@@ -1,0 +1,373 @@
+---
+// Google Ads landing page — Gutter Guard Installation (one page per city).
+// URL: /lp/<city>-gutter-guard-installation/  (see src/data/lp/gutterGuard.ts)
+// noindex,follow · excluded from sitemap · not linked from anywhere on the site.
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import LpLogo from '../../components/lp/LpLogo.astro';
+import LpIcon from '../../components/lp/LpIcon.astro';
+import LpForm from '../../components/lp/LpForm.astro';
+import { SITE } from '../../data/site';
+import {
+  LP_PAGES,
+  christmasTheme,
+  product,
+  warranties,
+  reviewStats,
+  reviews,
+  businessName,
+} from '../../data/lp/gutterGuard';
+
+export function getStaticPaths() {
+  return LP_PAGES.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { city, region } = page;
+
+const productName = product.brand ? `${product.brand}${product.model ? ' ' + product.model : ''}` : '';
+const productPhrase = productName ? `${productName} ${product.descriptor}` : product.descriptor;
+
+// Photos reused from the existing library (originals untouched; served as-is).
+const pic = (base: string) => ({
+  avif: `${base}.avif`, webp: `${base}.webp`, jpg: `${base}.jpg`,
+  avif8: `${base}-800.avif`, webp8: `${base}-800.webp`, jpg8: `${base}-800.jpg`,
+});
+const heroPic = pic('/images/p-gutterguard');
+const debrisPic = pic('/images/p-gutter');
+const cleanPic = pic('/images/ba-gutter-1');
+
+const stars = [0, 1, 2, 3, 4];
+const split = (t: string) => [t.split(' ')[0], t.split(' ').slice(1).join(' ')];
+const [wFirst, wRest] = split(warranties.workmanship);
+const [mFirst, mRest] = split(warranties.manufacturer);
+
+const faqs = [
+  {
+    q: 'How much does gutter guard installation cost?',
+    a: `Every home is different: it depends on how many linear feet of gutter you have, how many stories, and the condition of your existing gutters. We measure your home and give you a firm written quote. The estimate is free and there is no obligation.`,
+  },
+  {
+    q: 'Do gutter guards mean I never have to clean my gutters again?',
+    a: 'No gutter guard is maintenance-free. A quality micro-mesh guard is designed to keep leaves, pine needles and most debris out of the gutter so you are cleaning far less often, but fine dust, pollen and roof grit can still build up on the surface over time. An occasional rinse or professional check keeps water flowing.',
+  },
+  {
+    q: 'Will the guards work with my existing gutters?',
+    a: 'In most cases we can install on compatible existing gutter systems. When we measure, we look at the gutters’ condition and slope. If a section is damaged or isn’t draining properly, we’ll show you and explain your options before any work starts.',
+  },
+  {
+    q: 'What warranties do I get?',
+    a: `You get two layers of coverage: our ${warranties.workmanship} on the installation itself, plus the ${warranties.manufacturer} on qualifying products. The manufacturer warranty is subject to the manufacturer’s terms, conditions and exclusions. We’ll walk you through both at your estimate.`,
+  },
+  {
+    q: `Do you install on two-story homes in ${city}?`,
+    a: 'Yes. One-story and two-story homes are both part of our regular work, including homes with tall evergreens close to the roofline.',
+  },
+  {
+    q: 'What does the process look like?',
+    a: 'You request a free estimate, we measure and look over your gutters, you get a clear quote, and if you go ahead we schedule the installation. After installation we check water flow and clean up the site.',
+  },
+];
+
+const pageTitle = page.title;
+const path = `/lp/${page.slug}/`;
+---
+<LandingLayout title={pageTitle} description={page.description} path={path}>
+  <!-- ============ HEADER ============ -->
+  <header class="lp-header">
+    {christmasTheme && <div class="lp-lights" aria-hidden="true"></div>}
+    <div class="lp-wrap lp-header-row">
+      <a href={path} aria-label={`${businessName} — gutter guard installation`}><LpLogo /></a>
+      <p class="lp-header-trust">
+        <strong>Licensed &amp; insured</strong><br />
+        WA Contractor Reg. {SITE.license}
+      </p>
+      <div class="lp-header-actions">
+        <a class="lp-phone" href={SITE.phoneHref}><LpIcon name="phone" class="lp-ic" /> {SITE.phone}</a>
+        <a class="lp-phone-icon" href={SITE.phoneHref} aria-label={`Call ${SITE.phone}`}><LpIcon name="phone" class="lp-ic" /></a>
+        <a class="lp-btn lp-btn--primary" href="#estimate">Free Estimate</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="lp-main">
+    <!-- ============ HERO ============ -->
+    <section class="lp-hero" aria-labelledby="lp-h1">
+      <div class="lp-wrap lp-hero-grid">
+        <div>
+          {christmasTheme && (
+            <p class="lp-xmas-tag"><LpIcon name="tree" class="lp-ic" /> Give Your Home the Gift of Gutter Protection This Christmas</p>
+          )}
+          <h1 id="lp-h1" class="lp-h1">Professional Gutter Guard Installation in {city}, {region}</h1>
+          <p class="lp-sub">Spend Less Time Cleaning Your Gutters. Protect Your Home From Leaves, Pine Needles &amp; Debris.</p>
+          <p class="lp-copy">
+            Upgrade your gutters with professionally installed stainless-steel micro-mesh protection designed to reduce debris buildup and help maintain proper water flow through the Pacific Northwest’s rainy seasons.
+          </p>
+
+          <div class="lp-rating">
+            <span class="lp-stars" aria-hidden="true">{stars.map(() => <LpIcon name="star" class="lp-ic" />)}</span>
+            <strong>{reviewStats.rating} on Google</strong>
+            <span>· {reviewStats.count} reviews</span>
+            <a href={reviewStats.profileUrl} target="_blank" rel="noopener">Read them</a>
+          </div>
+
+          <ul class="lp-chips">
+            <li class="lp-chip"><LpIcon name="shield" class="lp-ic" /> Licensed &amp; insured · locally owned and operated</li>
+            <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> {warranties.workmanship}</li>
+            <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> {warranties.manufacturer}</li>
+          </ul>
+
+          <div class="lp-ctas">
+            <a class="lp-btn lp-btn--primary" href="#estimate">Get My Free Estimate <LpIcon name="arrow" class="lp-ic" /></a>
+            <a class="lp-btn lp-btn--ghost" href={SITE.phoneHref}><LpIcon name="phone" class="lp-ic" /> Call {SITE.phone.replace(/[()]/g, '').replace(' ', '-')}</a>
+          </div>
+
+          <figure class="lp-photo lp-hero-photo">
+            <picture>
+              <source type="image/avif" srcset={`${heroPic.avif8} 800w, ${heroPic.avif} 1500w`} sizes="(min-width: 960px) 560px, 100vw" />
+              <source type="image/webp" srcset={`${heroPic.webp8} 800w, ${heroPic.webp} 1500w`} sizes="(min-width: 960px) 560px, 100vw" />
+              <img src={heroPic.jpg8} srcset={`${heroPic.jpg8} 800w, ${heroPic.jpg} 1500w`} sizes="(min-width: 960px) 560px, 100vw" width="1500" height="1000" loading="lazy" decoding="async" alt="Installer fitting stainless-steel micro-mesh gutter protection along a home’s gutter line" />
+            </picture>
+          </figure>
+        </div>
+
+        <div id="estimate" aria-label="Free estimate request">
+          <LpForm city={city} slug={page.slug} idSuffix="top" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST STRIP ============ -->
+    <section class="lp-trust" aria-label="Why homeowners trust us">
+      <div class="lp-wrap lp-trust-grid">
+        <div class="lp-trust-item"><LpIcon name="star" class="lp-ic" /><div><strong>{reviewStats.rating} on Google</strong><span>{reviewStats.count} reviews</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="shield" class="lp-ic" /><div><strong>Licensed &amp; insured</strong><span>Reg. {SITE.license}</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="pin" class="lp-ic" /><div><strong>Locally owned</strong><span>Lake Stevens, WA</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="wrench" class="lp-ic" /><div><strong>{wFirst}</strong><span>{wRest}</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="shield" class="lp-ic" /><div><strong>{mFirst}</strong><span>{mRest}</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="check" class="lp-ic" /><div><strong>Free estimates</strong><span>No obligation</span></div></div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="lp-section lp-section--soft" aria-labelledby="lp-reviews-h">
+      <div class="lp-wrap">
+        <span class="lp-eyebrow">What customers say</span>
+        <h2 id="lp-reviews-h" class="lp-h2">Trusted by homeowners across Snohomish &amp; King County</h2>
+        <div class="lp-ratingbox">
+          <big>{reviewStats.rating}</big>
+          <div>
+            <span class="lp-stars" aria-label={`${reviewStats.rating} out of 5 stars`}>{stars.map(() => <LpIcon name="star" class="lp-ic" />)}</span>
+            <div style="font-size:.9rem;color:var(--lp-dim)">{reviewStats.count} Google reviews of Olson Landscaping &amp; Pro Wash LLC</div>
+          </div>
+          <div class="lp-links">
+            <a href={reviewStats.profileUrl} target="_blank" rel="noopener">Read our Google reviews</a>
+            <a href={reviewStats.writeUrl} target="_blank" rel="noopener">Leave a review</a>
+          </div>
+        </div>
+        {reviews.length > 0 && (
+          <>
+            <div class="lp-reviews">
+              {reviews.map((r) => (
+                <figure class="lp-review" style="margin:0">
+                  <blockquote>“{r.quote}”</blockquote>
+                  <figcaption>{r.name} · {r.source} · {r.service}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p class="lp-review-note">Reviews are of Olson Landscaping &amp; Pro Wash LLC and are labeled by the service the customer hired us for.</p>
+          </>
+        )}
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="lp-section" aria-labelledby="lp-problem-h">
+      <div class="lp-wrap lp-two">
+        <div>
+          <span class="lp-eyebrow">The problem</span>
+          <h2 id="lp-problem-h" class="lp-h2">Tired of Constantly Cleaning Your Gutters?</h2>
+          <p class="lp-lead">{city} gets heavy seasonal rain, and homes near mature evergreens collect debris fast. When gutters fill up, water has nowhere to go.</p>
+          <ul class="lp-problems">
+            <li><LpIcon name="drop" class="lp-ic" /> Heavy seasonal rainfall that pushes gutters to their limit</li>
+            <li><LpIcon name="leaf" class="lp-ic" /> Pine needles and evergreen debris that settle into the trough</li>
+            <li><LpIcon name="leaf" class="lp-ic" /> Falling leaves that pack together and hold water</li>
+            <li><LpIcon name="flow" class="lp-ic" /> Clogged gutters and blocked downspouts</li>
+            <li><LpIcon name="drop" class="lp-ic" /> Overflowing gutters that spill water along the fascia and walls</li>
+            <li><LpIcon name="house" class="lp-ic" /> Second-story gutters that are difficult and risky to clean</li>
+          </ul>
+          <p class="lp-callout">A professionally installed gutter guard can help keep debris out of the gutter and support proper water flow, so you’re cleaning far less often. No gutter guard eliminates every bit of maintenance, and we’ll tell you honestly what to expect for your home.</p>
+        </div>
+        <figure class="lp-photo">
+          <picture>
+            <source type="image/avif" srcset={`${debrisPic.avif8} 800w, ${debrisPic.avif} 1500w`} sizes="(min-width: 960px) 540px, 100vw" />
+            <source type="image/webp" srcset={`${debrisPic.webp8} 800w, ${debrisPic.webp} 1500w`} sizes="(min-width: 960px) 540px, 100vw" />
+            <img src={debrisPic.jpg8} srcset={`${debrisPic.jpg8} 800w, ${debrisPic.jpg} 1500w`} sizes="(min-width: 960px) 540px, 100vw" width="1500" height="1000" loading="lazy" decoding="async" alt="Gutter packed with wet leaves and debris being cleared by hand" />
+          </picture>
+          <figcaption>A gutter full of leaves and needles. This is what guards are designed to prevent.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCT ============ -->
+    <section class="lp-section lp-section--soft" aria-labelledby="lp-product-h">
+      <div class="lp-wrap">
+        <div class="lp-two lp-two--rev">
+          <div class="lp-diagram">
+            <svg viewBox="0 0 520 300" role="img" aria-label="Illustration: leaves and pine needles stay on top of the micro-mesh while rainwater passes through into the gutter">
+              <rect width="520" height="300" fill="#f7fafc" />
+              <!-- roof edge -->
+              <path d="M0 40 L300 40 L300 70 L0 120 Z" fill="#3b4652" />
+              <path d="M0 120 L300 70 L300 78 L0 128 Z" fill="#232b33" />
+              <!-- gutter trough -->
+              <path d="M290 150 L290 250 Q290 268 308 268 L478 268 Q496 268 496 250 L496 150" fill="none" stroke="#7f8c99" stroke-width="10" stroke-linejoin="round" />
+              <path d="M300 160 L300 248 Q300 258 310 258 L476 258 Q486 258 486 248 L486 160 Z" fill="#dff0fa" />
+              <!-- water in trough -->
+              <path d="M300 226 L486 226 L486 248 Q486 258 476 258 L310 258 Q300 258 300 248 Z" fill="#9fd1ee" />
+              <!-- mesh -->
+              <path d="M300 152 L496 152" stroke="#1f2a33" stroke-width="7" stroke-linecap="round" />
+              <g stroke="#556270" stroke-width="1.4">
+                <path d="M306 146 L306 158 M314 146 L314 158 M322 146 L322 158 M330 146 L330 158 M338 146 L338 158 M346 146 L346 158 M354 146 L354 158 M362 146 L362 158 M370 146 L370 158 M378 146 L378 158 M386 146 L386 158 M394 146 L394 158 M402 146 L402 158 M410 146 L410 158 M418 146 L418 158 M426 146 L426 158 M434 146 L434 158 M442 146 L442 158 M450 146 L450 158 M458 146 L458 158 M466 146 L466 158 M474 146 L474 158 M482 146 L482 158" />
+              </g>
+              <!-- debris resting on top -->
+              <g>
+                <path d="M338 142 q10-18 26-8 q-6 16-26 8z" fill="#b5651d" />
+                <path d="M392 141 q9-16 24-7 q-5 15-24 7z" fill="#8a5a2b" />
+                <path d="M434 141 q8-15 22-6 q-4 13-22 6z" fill="#c07a2c" />
+                <g stroke="#3e6b34" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M360 140 l22-12 M368 142 l24-9 M416 140 l20-13 M424 142 l22-8 M452 141 l20-11" />
+                </g>
+              </g>
+              <!-- rain -->
+              <g stroke="#2f8fc7" stroke-width="3" stroke-linecap="round">
+                <path d="M318 40 l-6 20 M350 30 l-6 20 M382 38 l-6 20 M414 28 l-6 20 M446 38 l-6 20 M478 30 l-6 20" />
+              </g>
+              <g fill="none" stroke="#2f8fc7" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8">
+                <path d="M332 70 L332 218 M376 72 L376 218 M420 70 L420 218 M464 72 L464 218" />
+              </g>
+              <!-- labels -->
+              <g font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#17202a">
+                <text x="22" y="190">Leaves &amp; needles</text>
+                <text x="22" y="208">stay on top</text>
+                <path d="M120 186 L330 144" stroke="#17202a" stroke-width="1.2" fill="none" />
+                <text x="22" y="250">Rain passes through</text>
+                <text x="22" y="268">the mesh</text>
+                <path d="M150 252 L318 232" stroke="#17202a" stroke-width="1.2" fill="none" />
+              </g>
+            </svg>
+            <p>Illustration of how micro-mesh protection works. Not a photograph of an installation.</p>
+          </div>
+          <div>
+            <span class="lp-eyebrow">The solution</span>
+            <h2 id="lp-product-h" class="lp-h2">Premium Gutter Protection Built for Pacific Northwest Weather</h2>
+            <p class="lp-lead">We install {productPhrase}, a premium upgrade over open gutters and basic screens.</p>
+            <ul class="lp-benefits">
+              <li><LpIcon name="check" class="lp-ic" /> Helps keep leaves out of your gutters</li>
+              <li><LpIcon name="check" class="lp-ic" /> Helps reduce pine needle and debris accumulation</li>
+              <li><LpIcon name="check" class="lp-ic" /> Allows rainwater to enter the gutter system</li>
+              <li><LpIcon name="check" class="lp-ic" /> Reduces routine gutter maintenance</li>
+              <li><LpIcon name="check" class="lp-ic" /> A clean, professionally installed appearance</li>
+              <li><LpIcon name="check" class="lp-ic" /> Can be installed on compatible existing gutter systems</li>
+              <li><LpIcon name="check" class="lp-ic" /> Backed by long-term product warranty coverage</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lp-warrantybox">
+          <div class="lp-warranty">
+            <h3>{warranties.workmanship}</h3>
+            <p>{warranties.workmanshipNote} If there’s a problem with how it was installed, you deal with the people who did the work.</p>
+          </div>
+          <div class="lp-warranty">
+            <h3>{warranties.manufacturer}</h3>
+            <p>{warranties.manufacturerNote}</p>
+          </div>
+        </div>
+        <p class="lp-fine">
+          Warranty coverage is subject to the written terms of each warranty. We’re happy to go over the details with you during your estimate.
+          {warranties.termsUrl && <> <a href={warranties.termsUrl}>Read the warranty terms.</a></>}
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="lp-section lp-section--dark" aria-labelledby="lp-process-h">
+      <div class="lp-wrap">
+        <span class="lp-eyebrow">How it works</span>
+        <h2 id="lp-process-h" class="lp-h2">A simple process, start to finish</h2>
+        <ol class="lp-steps" style="list-style:none;margin:24px 0 0;padding:0">
+          <li class="lp-step"><h3>Free estimate</h3><p>Tell us about your home. We measure your gutters and look over their condition. No pressure, no obligation.</p></li>
+          <li class="lp-step"><h3>Clear written quote</h3><p>You get a straightforward quote based on your home, so you know the cost before any work is scheduled.</p></li>
+          <li class="lp-step"><h3>Professional installation</h3><p>We prepare your existing gutters and install the guards neatly along the roofline.</p></li>
+          <li class="lp-step"><h3>Final check &amp; clean-up</h3><p>We check water flow, walk the job with you and leave your property clean.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ WHY US ============ -->
+    <section class="lp-section" aria-labelledby="lp-why-h">
+      <div class="lp-wrap">
+        <span class="lp-eyebrow">Why us</span>
+        <h2 id="lp-why-h" class="lp-h2">Why Choose Olson Landscaping &amp; Pro Wash for Your {city} Home?</h2>
+        <div class="lp-why">
+          <div class="lp-whyitem"><LpIcon name="wrench" class="lp-ic" /><div><h3>Hands-on with gutter systems</h3><p>Gutter cleaning, gutter brightening and gutter guard installation are core services for us, not a side job.</p></div></div>
+          <div class="lp-whyitem"><LpIcon name="check" class="lp-ic" /><div><h3>Professional installation</h3><p>Every home is measured, prepared and installed with care, and we walk the finished job with you.</p></div></div>
+          <div class="lp-whyitem"><LpIcon name="shield" class="lp-ic" /><div><h3>Two layers of warranty</h3><p>{warranties.workmanship} from us, plus the {warranties.manufacturer.toLowerCase()} on qualifying products.</p></div></div>
+          <div class="lp-whyitem"><LpIcon name="ruler" class="lp-ic" /><div><h3>Transparent estimates</h3><p>You’ll know what’s included and what it costs before you decide. No surprises.</p></div></div>
+          <div class="lp-whyitem"><LpIcon name="pin" class="lp-ic" /><div><h3>Locally owned</h3><p>We’re a Lake Stevens, WA business that serves {city} and nearby {page.nearby.slice(0, 3).join(', ')} homeowners.</p></div></div>
+          <div class="lp-whyitem"><LpIcon name="clock" class="lp-ic" /><div><h3>Respect for your property</h3><p>We treat your home the way we’d treat our own and clean up before we leave.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="lp-section lp-section--soft" aria-labelledby="lp-faq-h">
+      <div class="lp-wrap">
+        <span class="lp-eyebrow">Questions</span>
+        <h2 id="lp-faq-h" class="lp-h2">Gutter guard questions, answered</h2>
+        <div class="lp-faq">
+          {faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p class="lp-answer">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="lp-final" aria-labelledby="lp-final-h">
+      <div class="lp-wrap">
+        {christmasTheme && <LpIcon name="star" class="lp-sparkle" />}
+        <h2 id="lp-final-h">Ready to stop cleaning your gutters?</h2>
+        <p>
+          {christmasTheme ? 'Give your home the gift of gutter protection this Christmas. ' : ''}Request your free, no-obligation {city} estimate today.
+        </p>
+        <div class="lp-ctas">
+          <a class="lp-btn lp-btn--light" href="#estimate">Get My Free Estimate <LpIcon name="arrow" class="lp-ic" /></a>
+          <a class="lp-btn lp-btn--ghost" href={SITE.phoneHref}><LpIcon name="phone" class="lp-ic" /> {SITE.phone}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-wrap">
+      <p>{businessName} · Lake Stevens, WA · WA Contractor Reg. {SITE.license}</p>
+      <p>Serving {city}, {page.nearby.join(', ')} &amp; the surrounding area · <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+      <p>© <span data-year>2026</span> {businessName}. <a href="/">olsonlandscapingprowash.com</a></p>
+    </div>
+  </footer>
+
+  <!-- Sticky call / estimate bar (phones only) -->
+  <div class="lp-sticky" role="region" aria-label="Contact">
+    <a class="lp-btn lp-btn--call" href={SITE.phoneHref}><LpIcon name="phone" class="lp-ic" /> Call Now</a>
+    <a class="lp-btn lp-btn--primary" href="#estimate">Free Estimate</a>
+  </div>
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+    })();
+  </script>
+</LandingLayout>

@@ -1,0 +1,59 @@
+---
+// Standalone layout for paid-advertising landing pages (/lp/*).
+// Deliberately shares NOTHING with BaseLayout: no site header/footer, no lead
+// modal, no view transitions, no global stylesheet. noindex,follow is set here
+// and nowhere else, so no other page can be affected.
+import '../styles/lp.css';
+import { SITE } from '../data/site';
+import { googleAds, christmasTheme } from '../data/lp/gutterGuard';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // e.g. /lp/bellevue-gutter-guard-installation/
+}
+const { title, description, path } = Astro.props;
+
+const siteUrl = Astro.site ?? new URL(SITE.domain);
+const canonicalUrl = new URL(path.endsWith('/') ? path : path + '/', siteUrl).href;
+const ogImage = new URL('/images/og-photo.jpg', siteUrl).href;
+
+const adsId = googleAds.id.trim();
+const gtagBoot = adsId
+  ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',${JSON.stringify(adsId)});`
+  : '';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <!-- Ad landing page: keep out of the index, but let crawlers follow links. -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin />
+
+    {adsId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${adsId}`}></script>}
+    {adsId && <script is:inline set:html={gtagBoot}></script>}
+  </head>
+  <body class:list={['lp', christmasTheme && 'lp--xmas']}>
+    <a href="#lp-main" class="lp-skip">Skip to content</a>
+    <slot />
+  </body>
+</html>

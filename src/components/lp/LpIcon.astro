@@ -1,0 +1,25 @@
+---
+// Tiny inline icon set for the landing pages (kept separate from the site's sprite
+// so nothing shared is touched). All stroke icons, 24x24.
+interface Props { name: string; class?: string; }
+const { name, class: className = '' } = Astro.props;
+const paths: Record<string, string> = {
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  shield: 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z M9 12l2.2 2.2L15.5 10',
+  star: 'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z',
+  drop: 'M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z',
+  leaf: 'M5 19c0-8 5-13 14-14 0 9-5 14-13 14 M5 19c2-4 5-7 9-9',
+  arrow: 'M5 12h14 M13 6l6 6-6 6',
+  house: 'M4 11l8-7 8 7 M6 10v9h12v-9 M10 19v-5h4v5',
+  pin: 'M12 21s6-5.5 6-10a6 6 0 0 0-12 0c0 4.5 6 10 6 10z M12 11.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6',
+  ruler: 'M3 16L16 3l5 5L8 21z M7 13l2 2 M10 10l2 2 M13 7l2 2',
+  wrench: 'M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3z',
+  flow: 'M4 8h10a3 3 0 1 0-3-3 M4 12h14a3 3 0 1 1-3 3 M4 16h7',
+  tree: 'M12 3l5 6h-3l4 5h-4l3 4H7l3-4H6l4-5H7z M12 18v3',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2',
+  home2: 'M3 12l9-8 9 8 M5 10.5V20h14v-9.5',
+};
+const d = paths[name] ?? '';
+---
+<svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={d} /></svg>

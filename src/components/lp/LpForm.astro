@@ -1,0 +1,238 @@
+---
+// Estimate form for the paid landing pages. Posts to Netlify Forms (the same
+// system the rest of the site uses) via fetch, so the page can show a real
+// loading state, keep what the visitor typed if it fails, and only report
+// success — and fire the Google Ads conversion — after Netlify confirms.
+import LpIcon from './LpIcon.astro';
+import { SITE } from '../../data/site';
+import { christmasTheme, googleAds, privacyUrl, warranties } from '../../data/lp/gutterGuard';
+
+interface Props { city: string; slug: string; idSuffix?: string; }
+const { city, slug, idSuffix = 'top' } = Astro.props;
+const id = (n: string) => `lp-${n}-${idSuffix}`;
+---
+<div class="lp-formcard" data-lp-form-wrap>
+  {christmasTheme && (
+    <svg class="lp-sprig" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#1f5d3a" stroke-width="2.4" stroke-linecap="round">
+        <path d="M4 34C20 30 40 22 60 8" />
+        <path d="M14 31l-3-9 M22 28l-2-10 M30 25l-1-10 M38 21l1-10 M46 16l3-9 M16 31l5 6 M26 27l6 6 M36 23l7 5 M46 17l8 4" />
+      </g>
+      <circle cx="12" cy="30" r="3" fill="#b3202f" /><circle cx="19" cy="33" r="2.4" fill="#b3202f" />
+    </svg>
+  )}
+  <h2 class="lp-form-title">Get Your Free Gutter Guard Estimate</h2>
+  <p class="lp-form-sub">Takes about 30 seconds. {city} homeowners only need to give us three things.</p>
+
+  <div data-lp-success class="lp-success" role="status" tabindex="-1" hidden>
+    <span class="lp-success-icon"><LpIcon name="check" class="lp-ic" /></span>
+    <h3>Request received. Thank you!</h3>
+    <p>We’ll review your details and be in touch shortly about your free estimate. Need us sooner? Call <a href={SITE.phoneHref} data-lp-call>{SITE.phone}</a>.</p>
+  </div>
+
+  <form
+    name="lp-gutter-guard"
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    novalidate
+    data-lp-form
+    data-city={city}
+  >
+    <input type="hidden" name="form-name" value="lp-gutter-guard" />
+    <input type="hidden" name="landing_page" value={slug} />
+    <input type="hidden" name="city" value={city} />
+    <input type="hidden" name="service" value="Gutter Guard Installation" />
+    <input type="hidden" name="submission_id" value="" data-lp-sid />
+    <input type="hidden" name="gclid" value="" />
+    <input type="hidden" name="gbraid" value="" />
+    <input type="hidden" name="wbraid" value="" />
+    <input type="hidden" name="utm_source" value="" />
+    <input type="hidden" name="utm_medium" value="" />
+    <input type="hidden" name="utm_campaign" value="" />
+    <input type="hidden" name="utm_term" value="" />
+    <input type="hidden" name="utm_content" value="" />
+    <input type="hidden" name="page_url" value="" />
+    <p class="lp-hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+    <div data-lp-error class="lp-alert" role="alert" tabindex="-1" hidden></div>
+
+    <div class="lp-field">
+      <label for={id('name')}>Full name <span aria-hidden="true">*</span></label>
+      <input id={id('name')} name="name" type="text" required autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby={id('name-err')} />
+      <span id={id('name-err')} class="lp-err" data-err="name"></span>
+    </div>
+    <div class="lp-field">
+      <label for={id('phone')}>Phone number <span aria-hidden="true">*</span></label>
+      <input id={id('phone')} name="phone" type="tel" required inputmode="tel" autocomplete="tel" enterkeyhint="next" aria-describedby={id('phone-err')} />
+      <span id={id('phone-err')} class="lp-err" data-err="phone"></span>
+    </div>
+    <div class="lp-field">
+      <label for={id('address')}>Property address or ZIP code <span aria-hidden="true">*</span></label>
+      <input id={id('address')} name="address" type="text" required autocomplete="street-address" enterkeyhint="next" aria-describedby={id('address-err')} />
+      <span id={id('address-err')} class="lp-err" data-err="address"></span>
+    </div>
+    <div class="lp-field">
+      <label for={id('message')}>Anything we should know? <em>(optional)</em></label>
+      <textarea id={id('message')} name="message" rows="3" autocomplete="off" enterkeyhint="send"></textarea>
+    </div>
+
+    <button type="submit" class="lp-btn lp-btn--primary lp-btn--block" data-lp-submit>
+      <span data-lp-idle>Get My Free Estimate <LpIcon name="arrow" class="lp-ic" /></span>
+      <span data-lp-busy hidden><span class="lp-spin" aria-hidden="true"></span> Sending…</span>
+    </button>
+    <p class="lp-reassure"><LpIcon name="shield" class="lp-ic" /> Free, no-obligation estimate. Your information is kept private.</p>
+    <p class="lp-consent">
+      By submitting this form you agree to receive text messages from Olson Landscaping &amp; Pro Wash LLC. Message and data rates may apply. Reply STOP any time to opt out.
+      {privacyUrl ? <>See our <a href={privacyUrl}>privacy policy</a>.</> : <>See our privacy policy.</>}
+    </p>
+    <p class="lp-formwarranty">{warranties.workmanship} · {warranties.manufacturer}</p>
+  </form>
+</div>
+
+<script
+  is:inline
+  define:vars={{ adsId: googleAds.id.trim(), leadLabel: googleAds.leadLabel.trim(), callLabel: googleAds.callLabel.trim() }}
+>
+  (function () {
+    if (window.__lpFormBound) return;
+    window.__lpFormBound = true;
+
+    var KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+
+    function uuid() {
+      try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+      return 'lp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    }
+
+    function track(label, extra) {
+      if (!adsId || !label || typeof window.gtag !== 'function') return;
+      var p = { send_to: adsId + '/' + label };
+      for (var k in (extra || {})) p[k] = extra[k];
+      try { window.gtag('event', 'conversion', p); } catch (e) {}
+    }
+
+    // Remember click ids / UTM tags for the whole visit so a lead is attributed even
+    // if the visitor scrolls, reloads, or comes back to the form later.
+    function captureParams() {
+      var q = new URLSearchParams(window.location.search);
+      KEYS.forEach(function (k) {
+        var v = q.get(k);
+        try {
+          if (v) sessionStorage.setItem('lp_' + k, v);
+        } catch (e) {}
+      });
+    }
+    function stored(k) {
+      try { return sessionStorage.getItem('lp_' + k) || ''; } catch (e) { return ''; }
+    }
+
+    function init(form) {
+      if (form.dataset.lpReady) return;
+      form.dataset.lpReady = '1';
+
+      var wrap = form.closest('[data-lp-form-wrap]');
+      var okBox = wrap.querySelector('[data-lp-success]');
+      var errBox = form.querySelector('[data-lp-error]');
+      var btn = form.querySelector('[data-lp-submit]');
+      var idle = btn.querySelector('[data-lp-idle]');
+      var busy = btn.querySelector('[data-lp-busy]');
+      var sending = false;
+      var sent = false;
+
+      form.querySelector('[data-lp-sid]').value = uuid();
+      form.elements['page_url'].value = window.location.origin + window.location.pathname;
+      KEYS.forEach(function (k) { if (form.elements[k]) form.elements[k].value = stored(k); });
+
+      var rules = {
+        name: function (v) { return v.trim().length >= 2 ? '' : 'Please enter your name.'; },
+        phone: function (v) { return v.replace(/\D/g, '').length >= 10 ? '' : 'Please enter a 10-digit phone number.'; },
+        address: function (v) { return v.trim().length >= 3 ? '' : 'Please enter your street address or ZIP code.'; }
+      };
+
+      function setErr(name, msg) {
+        var el = form.querySelector('[data-err="' + name + '"]');
+        var input = form.elements[name];
+        if (el) el.textContent = msg;
+        if (input) { if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+      }
+      function check(name) {
+        var msg = rules[name](form.elements[name].value);
+        setErr(name, msg);
+        return !msg;
+      }
+      Object.keys(rules).forEach(function (n) {
+        form.elements[n].addEventListener('blur', function () { check(n); });
+        form.elements[n].addEventListener('input', function () { if (form.elements[n].getAttribute('aria-invalid')) check(n); });
+      });
+
+      function showError(msg) {
+        errBox.textContent = msg;
+        errBox.hidden = false;
+        errBox.focus();
+      }
+      function setBusy(on) {
+        sending = on;
+        btn.disabled = on;
+        btn.setAttribute('aria-busy', on ? 'true' : 'false');
+        idle.hidden = on;
+        busy.hidden = !on;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (sending || sent) return; // never double-submit
+        errBox.hidden = true;
+
+        var firstBad = null;
+        Object.keys(rules).forEach(function (n) { if (!check(n) && !firstBad) firstBad = n; });
+        if (firstBad) { form.elements[firstBad].focus(); return; }
+
+        // (The hidden "bot-field" honeypot is handled by Netlify: bot posts are dropped there.)
+        setBusy(true);
+        var body = new URLSearchParams(new FormData(form)).toString();
+        var ctl = ('AbortController' in window) ? new AbortController() : null;
+        var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
+
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body,
+          signal: ctl ? ctl.signal : undefined
+        }).then(function (res) {
+          if (timer) clearTimeout(timer);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          // Netlify confirmed receipt. Only now do we show success and count the lead.
+          sent = true;
+          form.hidden = true;
+          okBox.hidden = false;
+          okBox.focus();
+          var sid = form.querySelector('[data-lp-sid]').value;
+          track(leadLabel, { transaction_id: sid });
+          try {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'lp_lead_submitted', lp_city: form.dataset.city, transaction_id: sid });
+          } catch (e) {}
+        }).catch(function () {
+          if (timer) clearTimeout(timer);
+          // Everything the visitor typed is still in the form.
+          setBusy(false);
+          showError('We couldn’t send your request. Nothing was lost. Please try again, or call us at (425) 446-0547.');
+        });
+      });
+    }
+
+    function boot() {
+      captureParams();
+      document.querySelectorAll('form[data-lp-form]').forEach(init);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+
+    // Phone taps (header, hero, sticky bar, form) count as call conversions.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+      if (a) track(callLabel);
+    });
+  })();
+</script>
