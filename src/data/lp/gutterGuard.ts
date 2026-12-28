@@ -85,8 +85,8 @@ export const warranties = {
 export const reviewStats = {
   rating: '4.9',
   count: '65',
-  profileUrl: SITE.googleBusinessUrl,
-  writeUrl: SITE.googleReviewUrl,
+  profileUrl: 'https://share.google/AgZMFqSlqD7IaW9Fu',
+  writeUrl: 'https://share.google/AgZMFqSlqD7IaW9Fu',
 };
 
 /** Real customer reviews only. Paste verbatim from Google. Empty = no quote cards are
@@ -139,4 +139,36 @@ export const financing = {
 export const reviewWidget = {
   id: 'fca01de7-f89b-47ce-93c9-3c36f4d36de1',
   src: 'https://featurable.com/assets/bundle.js',
+};
+
+/** Seasonal offer. For a future campaign change the text and `ends`; set
+ *  `enabled` to false to turn it off. It removes itself after `ends`.
+ *  Don't call the cleaning "free": it is part of every installation. */
+export const promo = {
+  enabled: true,
+  name: '2027 New Year’s Special',
+  headline: 'Full Gutter Cleaning Included',
+  detail: 'With every gutter guard installation.',
+  /** 11:59 PM Pacific (standard time, UTC-8). */
+  ends: '2027-01-15T23:59:00-08:00',
+  endsLabel: 'January 15, 2027',
+  endsShort: 'Jan 15',
+  cta: 'Claim My New Year’s Offer',
+  terms: 'Request your estimate by 11:59 PM Pacific on January 15, 2027 to qualify. Installation can be scheduled after that date.',
+};
+
+/** What is done on every installation. */
+export const everyJob = {
+  eyebrow: 'Included on every job',
+  title: 'Complete Gutter Guard Installation',
+  items: [
+    'Full gutter system inspection',
+    'Complete gutter cleaning',
+    'Downspout clearing and flow testing',
+    'Premium stainless-steel micro-mesh guards',
+    'Professional installation',
+    'Jobsite cleanup',
+    '3-year workmanship warranty',
+  ],
+  note: 'Any necessary gutter repairs can be quoted separately.',
 };

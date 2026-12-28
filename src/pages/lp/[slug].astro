@@ -17,7 +17,9 @@ import {
   reviews,
   businessName,
   financing,
-  reviewWidget
+  reviewWidget,
+  promo,
+  everyJob
 } from '../../data/lp/gutterGuard';
 
 export function getStaticPaths() {
@@ -71,10 +73,20 @@ const faqs = [
   },
 ];
 
+// After the deadline a rebuild drops the offer; the inline script below hides
+// it for visitors who arrive before that rebuild.
+const promoOn = promo.enabled && Date.now() < Date.parse(promo.ends);
+
 const pageTitle = page.title;
 const path = `/lp/${page.slug}/`;
 ---
 <LandingLayout title={pageTitle} description={page.description} path={path}>
+  {promoOn && (
+    <script is:inline define:vars={{ ends: promo.ends }}>
+      if (Date.now() >= Date.parse(ends)) document.documentElement.classList.add('lp-promo-over');
+    </script>
+  )}
+
   <!-- ============ HEADER ============ -->
   <header class="lp-header">
     {christmasTheme && <div class="lp-lights" aria-hidden="true"></div>}
@@ -93,6 +105,25 @@ const path = `/lp/${page.slug}/`;
   </header>
 
   <main id="lp-main">
+    {promoOn && (
+      <section class="lp-promo lp-promo-only" data-lp-promo={promo.ends} aria-label={promo.name}>
+        <div class="lp-wrap lp-promo-row">
+          <div class="lp-promo-copy">
+            <p class="lp-promo-kicker">{promo.name}</p>
+            <p class="lp-promo-title">{promo.headline}</p>
+            <p class="lp-promo-sub">{promo.detail} <span>Limited-time offer, ends {promo.endsLabel}.</span></p>
+          </div>
+          <div class="lp-count" role="timer" aria-label="Time left in this offer">
+            <div><b data-lp-unit="d">--</b><span>Days</span></div>
+            <div><b data-lp-unit="h">--</b><span>Hours</span></div>
+            <div><b data-lp-unit="m">--</b><span>Minutes</span></div>
+            <div><b data-lp-unit="s">--</b><span>Seconds</span></div>
+          </div>
+          <a class="lp-btn lp-btn--gold" href="#estimate">{promo.cta}</a>
+        </div>
+      </section>
+    )}
+
     <!-- ============ HERO ============ -->
     <section class="lp-hero" aria-labelledby="lp-h1">
       <div class="lp-wrap lp-hero-grid">
@@ -135,6 +166,9 @@ const path = `/lp/${page.slug}/`;
         </div>
 
         <div id="estimate" aria-label="Free estimate request">
+          {promoOn && (
+            <p class="lp-formoffer lp-promo-only"><strong>{promo.name}:</strong> {promo.headline.toLowerCase()} when you request your estimate by {promo.endsShort}.</p>
+          )}
           <LpForm city={city} slug={page.slug} idSuffix="top" />
         </div>
       </div>
@@ -275,6 +309,18 @@ const path = `/lp/${page.slug}/`;
       </div>
     </section>
 
+    <!-- ============ EVERY JOB ============ -->
+    <section class="lp-section" aria-labelledby="lp-job-h">
+      <div class="lp-wrap lp-job">
+        <span class="lp-eyebrow">{everyJob.eyebrow}</span>
+        <h2 id="lp-job-h" class="lp-h2">{everyJob.title}</h2>
+        <ul class="lp-joblist">
+          {everyJob.items.map((item) => <li><LpIcon name="check" class="lp-ic" /> {item}</li>)}
+        </ul>
+        <p class="lp-jobnote">{everyJob.note}</p>
+      </div>
+    </section>
+
     <!-- ============ PROCESS ============ -->
     <section class="lp-section lp-section--dark" aria-labelledby="lp-process-h">
       <div class="lp-wrap">
@@ -349,14 +395,17 @@ const path = `/lp/${page.slug}/`;
     <section class="lp-final" aria-labelledby="lp-final-h">
       <div class="lp-wrap">
         {christmasTheme && <LpIcon name="star" class="lp-sparkle" />}
+        {promoOn && <p class="lp-final-kicker lp-promo-only">{promo.name} · {promo.headline}</p>}
         <h2 id="lp-final-h">Ready to stop cleaning your gutters?</h2>
         <p>
           {christmasTheme ? 'Give your home the gift of gutter protection this Christmas. ' : ''}Request your free, no-obligation {city} estimate today.
         </p>
         <div class="lp-ctas">
-          <a class="lp-btn lp-btn--light" href="#estimate">Get My Free Estimate <LpIcon name="arrow" class="lp-ic" /></a>
+          {promoOn && <a class="lp-btn lp-btn--gold lp-promo-only" href="#estimate">{promo.cta} <LpIcon name="arrow" class="lp-ic" /></a>}
+          <a class:list={['lp-btn', 'lp-btn--light', promoOn && 'lp-std-only']} href="#estimate">Get My Free Estimate <LpIcon name="arrow" class="lp-ic" /></a>
           <a class="lp-btn lp-btn--ghost" href={SITE.phoneHref}><LpIcon name="phone" class="lp-ic" /> {SITE.phone}</a>
         </div>
+        {promoOn && <p class="lp-final-terms lp-promo-only">{promo.terms}</p>}
       </div>
     </section>
   </main>
@@ -375,6 +424,33 @@ const path = `/lp/${page.slug}/`;
     <a class="lp-btn lp-btn--call" href={SITE.phoneHref}><LpIcon name="phone" class="lp-ic" /> Call Now</a>
     <a class="lp-btn lp-btn--primary" href="#estimate">Free Estimate</a>
   </div>
+
+  <script is:inline>
+    // Offer countdown to a fixed deadline, so it never resets on reload.
+    (function () {
+      var promo = document.querySelector('[data-lp-promo]');
+      if (!promo) return;
+      var end = Date.parse(promo.getAttribute('data-lp-promo'));
+      var timer;
+      var set = function (unit, n) {
+        promo.querySelector('[data-lp-unit="' + unit + '"]').textContent = n < 10 ? '0' + n : String(n);
+      };
+      var tick = function () {
+        var left = Math.floor((end - Date.now()) / 1000);
+        if (left <= 0) {
+          document.documentElement.classList.add('lp-promo-over');
+          clearInterval(timer);
+          return false;
+        }
+        set('d', Math.floor(left / 86400));
+        set('h', Math.floor(left / 3600) % 24);
+        set('m', Math.floor(left / 60) % 60);
+        set('s', left % 60);
+        return true;
+      };
+      if (tick()) timer = setInterval(tick, 1000);
+    })();
+  </script>
 
   <script is:inline>
     (function () {

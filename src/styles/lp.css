@@ -142,6 +142,42 @@
 .lp-ctas .lp-btn { flex: 1 1 200px; }
 .lp-hero-photo { display: none; }
 
+/* ---------- seasonal offer: navy + restrained gold ---------- */
+.lp-promo { position: relative; color: #fff; text-align: center; padding: 14px 0 16px; border-top: 1px solid #b8975a; border-bottom: 1px solid #b8975a;
+  background-color: #0b131d;
+  background-image: radial-gradient(circle at 8% 24%, rgba(232, 205, 140, 0.5) 0 1.4px, transparent 2.4px), radial-gradient(circle at 17% 78%, rgba(232, 205, 140, 0.35) 0 1px, transparent 2px), radial-gradient(circle at 92% 20%, rgba(232, 205, 140, 0.5) 0 1.6px, transparent 2.6px), radial-gradient(circle at 84% 72%, rgba(232, 205, 140, 0.3) 0 1px, transparent 2px), radial-gradient(ellipse at 50% 0%, rgba(59, 159, 212, 0.18), transparent 60%); }
+.lp-promo-row { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lp-promo-kicker, .lp-final p.lp-final-kicker { color: #e3c57f; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.lp-promo-title { font: 800 1.3rem/1.15 Archivo, system-ui, sans-serif; margin-top: 3px; }
+.lp-promo-sub { color: #c5d0da; font-size: 0.8rem; margin-top: 3px; }
+.lp-count { display: grid; grid-template-columns: repeat(4, 62px); gap: 6px; }
+.lp-count > div { border: 1px solid rgba(227, 197, 127, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.04); padding: 5px 0 4px; line-height: 1.1; }
+.lp-count b { display: block; font: 800 1.3rem/1.1 Archivo, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.lp-count span { display: block; color: #aab8c5; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.lp-btn--gold { background: linear-gradient(180deg, #ead08f, #cfa954); color: #14100a; }
+.lp .lp-btn--gold { color: #14100a; }
+.lp-btn--gold:hover { background: #f0dba6; }
+.lp-promo .lp-btn { min-height: 44px; padding: 0.6rem 1.3rem; font-size: 0.94rem; }
+.lp-formoffer { margin-bottom: 10px; padding: 10px 14px; border-radius: var(--lp-radius); border: 1px solid #b8975a; background: #0b131d; color: #fff; font-size: 0.86rem; line-height: 1.4; text-align: center; }
+.lp-formoffer strong { color: #e3c57f; }
+.lp-final p.lp-final-kicker { margin: 0 auto 10px; }
+.lp-final p.lp-final-terms { font-size: 0.78rem; margin-top: 14px; }
+.lp-std-only { display: none !important; }
+.lp-promo-over .lp-promo-only { display: none !important; }
+.lp-promo-over .lp-std-only { display: inline-flex !important; }
+
+@media (min-width: 960px) {
+  .lp-promo-row { flex-direction: row; justify-content: space-between; gap: 24px; text-align: left; }
+}
+
+/* ---------- included on every job ---------- */
+.lp-job { max-width: 880px; }
+.lp-joblist { display: grid; gap: 12px; margin-top: 24px; }
+.lp-joblist li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--lp-line); border-radius: var(--lp-radius); background: var(--lp-soft); font-weight: 600; font-size: 0.96rem; }
+.lp-joblist .lp-ic { color: var(--lp-blue); width: 1.3em; height: 1.3em; }
+.lp-jobnote { margin-top: 16px; font-size: 0.88rem; color: var(--lp-mute); }
+@media (min-width: 640px) { .lp-joblist { grid-template-columns: 1fr 1fr; } }
+
 /* ---------- form card ---------- */
 .lp-formcard { position: relative; background: #fff; border: 1px solid var(--lp-line); border-top: 4px solid var(--lp-blue); border-radius: var(--lp-radius); padding: 24px 20px 20px; box-shadow: 0 18px 50px -24px rgba(15, 26, 36, 0.45); scroll-margin-top: 90px; }
 .lp-sprig { position: absolute; right: 12px; top: 8px; width: 64px; height: 40px; }
