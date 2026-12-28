@@ -5,7 +5,7 @@
 // and nowhere else, so no other page can be affected.
 import '../styles/lp.css';
 import { SITE } from '../data/site';
-import { googleAds, christmasTheme } from '../data/lp/gutterGuard';
+import { christmasTheme } from '../data/lp/gutterGuard';
 
 interface Props {
   title: string;
@@ -18,10 +18,6 @@ const siteUrl = Astro.site ?? new URL(SITE.domain);
 const canonicalUrl = new URL(path.endsWith('/') ? path : path + '/', siteUrl).href;
 const ogImage = new URL('/images/og-photo.jpg', siteUrl).href;
 
-const adsId = googleAds.id.trim();
-const gtagBoot = adsId
-  ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',${JSON.stringify(adsId)});`
-  : '';
 ---
 <!doctype html>
 <html lang="en">
@@ -63,8 +59,6 @@ const gtagBoot = adsId
     <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin />
 
-    {adsId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${adsId}`}></script>}
-    {adsId && <script is:inline set:html={gtagBoot}></script>}
   </head>
   <body class:list={['lp', christmasTheme && 'lp--xmas']}>
     <a href="#lp-main" class="lp-skip">Skip to content</a>

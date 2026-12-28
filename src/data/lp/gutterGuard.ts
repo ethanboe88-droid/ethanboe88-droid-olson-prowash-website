@@ -22,8 +22,8 @@ export const businessName = 'Olson Landscaping & Pro Wash LLC';
  *  leadLabel: conversion label for the estimate-form conversion action
  *  callLabel: (optional) conversion label for tapping the phone number */
 export const googleAds = {
-  id: '',
-  leadLabel: '',
+  id: 'AW-17707616221',
+  leadLabel: 'E-T-CLz0mtcdEN2P0_tB',
   callLabel: '',
 };
 
