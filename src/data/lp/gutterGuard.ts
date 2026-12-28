@@ -24,7 +24,7 @@ export const businessName = 'Olson Landscaping & Pro Wash LLC';
 export const googleAds = {
   id: 'AW-17707616221',
   leadLabel: 'E-T-CLz0mtcdEN2P0_tB',
-  callLabel: '',
+  callLabel: 'IUTACKnantcdEN2P0_tB',
 };
 
 /** Product being installed. Shown to visitors exactly as written here.
