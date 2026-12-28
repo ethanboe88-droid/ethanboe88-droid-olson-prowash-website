@@ -12,7 +12,7 @@ import { SITE } from '../site';
 
 /** Master switch for the Christmas look. false = every decoration and all seasonal
  *  messaging disappears (nothing is rendered), and the layout is unchanged. */
-export const christmasTheme = true;
+export const christmasTheme = false;
 
 /** Name shown on the landing pages (the main site data omits the "&"). */
 export const businessName = 'Olson Landscaping & Pro Wash LLC';
@@ -27,29 +27,64 @@ export const googleAds = {
   callLabel: '',
 };
 
-/** Product being installed. Shown to visitors exactly as written here. */
+/** Product being installed. Shown to visitors exactly as written here.
+ *  No dealer / certification / partnership claims unless the owner confirms one. */
 export const product = {
-  // Set to '' to hide the brand name everywhere and describe the product generically.
-  brand: 'Gutterglove',
-  model: 'Pro',
+  brand: 'LeafBlaster Pro®',
+  manufacturer: 'Gutterglove Inc.',
   descriptor: 'stainless-steel micro-mesh gutter protection',
+  specs: [
+    { label: 'Product', value: 'Stainless-Steel Micro-Mesh Gutter Guard' },
+    { label: 'Manufacturer', value: 'Gutterglove Inc.' },
+    { label: 'Size', value: '5-inch' },
+    { label: 'Finish', value: 'Mill finish' },
+    { label: 'Mesh', value: '30 mesh' },
+    { label: 'Installation', value: 'Professionally installed' },
+  ],
+};
+
+/** Manufacturer-supplied marketing assets (optimized copies; originals untouched).
+ *  These are NOT photos of Olson jobs — captions say so. */
+export const productImages = {
+  logo: { src: '/images/lp/leafblaster-pro-logo.webp', width: 600, height: 253 },
+  meshCloseup: {
+    base: '/images/lp/leafblaster-mesh-closeup', widths: [800, 1500], width: 1500, height: 844,
+    alt: 'Close-up of LeafBlaster Pro stainless-steel micro-mesh installed along a gutter below the shingles',
+    caption: 'LeafBlaster Pro micro-mesh. Product photo, not an Olson job.',
+  },
+  howItWorks: {
+    base: '/images/lp/leafblaster-how-it-works', widths: [640, 1100], width: 1100, height: 1100,
+    alt: 'Cutaway rendering of a gutter: rainwater passes through the micro-mesh into the gutter while leaves stay on top',
+    caption: 'How it works: water drops through the mesh while leaves stay on top. Manufacturer rendering.',
+  },
+  installation: {
+    base: '/images/lp/leafblaster-installation', widths: [640, 1000], width: 1000, height: 667,
+    alt: 'Installer fastening a micro-mesh gutter guard to the front edge of a gutter with a drill',
+    caption: 'Manufacturer photo of gutter guard installation. Not an Olson crew or job.',
+  },
 };
 
 export const warranties = {
   workmanship: '3-Year Installation Workmanship Warranty',
-  manufacturer: '30-Year Limited Manufacturer Product Warranty',
+  // From Gutterglove's "40 Year Limited Parts Warranty" for LeafBlaster Pro (rev. 7/1/2025):
+  // parts only; reduced to 10 years within 5 miles of ANY shoreline, lakes included.
+  // Always show `shorelineShort` next to `manufacturer`: most Bellevue homes are that close.
+  manufacturer: '40-Year Limited Manufacturer Parts Warranty',
+  shorelineShort: '10 years within 5 miles of a shoreline',
   workmanshipNote:
     'The installation workmanship warranty is provided by Olson Landscaping & Pro Wash LLC.',
   manufacturerNote:
-    'The limited manufacturer product warranty applies to qualifying gutter guard products and is subject to the manufacturer’s applicable terms, conditions and exclusions.',
-  // Fill in when the dedicated warranty terms page exists. Empty = no link is rendered.
-  termsUrl: '',
+    'Gutterglove warrants LeafBlaster Pro parts against manufacturing defects for 40 years, and the warranty transfers to a new owner. It covers parts only, not labor or shipping.',
+  shorelineNote:
+    'Within 5 miles of a shoreline, including Lake Washington and Lake Sammamish, the manufacturer warranty is 10 years. That applies to many Bellevue homes.',
+  manufacturerTermsUrl:
+    'https://leafblasterpro.com/wp-content/uploads/2025/07/LeafBlaster-Pro-40-YEAR-LIMITED-PARTS-WARRANTY-Updated-7.1.2025.pdf',
 };
 
-/** Same figures the main site already publishes (reviews page / schema). */
+/** Google rating and review count, confirmed by the owner (Dec 2026). */
 export const reviewStats = {
   rating: '4.9',
-  count: '54+',
+  count: '65',
   profileUrl: SITE.googleBusinessUrl,
   writeUrl: SITE.googleReviewUrl,
 };
@@ -80,6 +115,6 @@ export const LP_PAGES: LpPage[] = [
     nearby: ['Kirkland', 'Redmond', 'Sammamish', 'Issaquah'],
     title: 'Gutter Guard Installation in Bellevue, WA — Free Estimate',
     description:
-      'Professionally installed stainless-steel micro-mesh gutter guards in Bellevue, WA. 3-year workmanship warranty. Free, no-obligation estimate. Call 425-446-0547.',
+      'LeafBlaster Pro stainless-steel micro-mesh gutter guards, professionally installed in Bellevue, WA. Free, no-obligation estimate. Call 425-446-0547.',
   },
 ];

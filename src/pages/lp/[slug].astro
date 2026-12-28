@@ -11,6 +11,7 @@ import {
   LP_PAGES,
   christmasTheme,
   product,
+  productImages,
   warranties,
   reviewStats,
   reviews,
@@ -24,24 +25,24 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 const { city, region } = page;
 
-const productName = product.brand ? `${product.brand}${product.model ? ' ' + product.model : ''}` : '';
-const productPhrase = productName ? `${productName} ${product.descriptor}` : product.descriptor;
-
-// Photos reused from the existing library (originals untouched; served as-is).
-const pic = (base: string) => ({
-  avif: `${base}.avif`, webp: `${base}.webp`, jpg: `${base}.jpg`,
-  avif8: `${base}-800.avif`, webp8: `${base}-800.webp`, jpg8: `${base}-800.jpg`,
-});
-const heroPic = pic('/images/p-gutterguard');
-const debrisPic = pic('/images/p-gutter');
-const cleanPic = pic('/images/ba-gutter-1');
+const productPhrase = `${product.brand} ${product.descriptor} by ${product.manufacturer}`;
+const img = productImages;
+const srcset = (p: { base: string; widths: number[] }, ext: string) =>
+  p.widths.map((w) => `${p.base}-${w}.${ext} ${w}w`).join(', ');
+const fallback = (p: { base: string; widths: number[] }) => `${p.base}-${p.widths[0]}.webp`;
+// A real before/after from our own gallery (existing file, served as-is).
+const job = '/images/ba-gutter-1';
 
 const stars = [0, 1, 2, 3, 4];
 const split = (t: string) => [t.split(' ')[0], t.split(' ').slice(1).join(' ')];
 const [wFirst, wRest] = split(warranties.workmanship);
-const [mFirst, mRest] = split(warranties.manufacturer);
+const [mFirst] = split(warranties.manufacturer);
 
 const faqs = [
+  {
+    q: 'What gutter guard do you install?',
+    a: `We install ${productPhrase}: 5-inch, mill finish, 30 mesh. It is professionally installed on your home’s gutters.`,
+  },
   {
     q: 'How much does gutter guard installation cost?',
     a: `Every home is different: it depends on how many linear feet of gutter you have, how many stories, and the condition of your existing gutters. We measure your home and give you a firm written quote. The estimate is free and there is no obligation.`,
@@ -56,7 +57,7 @@ const faqs = [
   },
   {
     q: 'What warranties do I get?',
-    a: `You get two layers of coverage: our ${warranties.workmanship} on the installation itself, plus the ${warranties.manufacturer} on qualifying products. The manufacturer warranty is subject to the manufacturer’s terms, conditions and exclusions. We’ll walk you through both at your estimate.`,
+    a: `Two. Our ${warranties.workmanship} covers the installation. Gutterglove’s ${warranties.manufacturer} covers the parts against manufacturing defects (not labor or shipping) and is reduced to ${warranties.shorelineShort}, which includes many Bellevue homes. Exclusions apply. We’ll walk you through both at your estimate.`,
   },
   {
     q: `Do you install on two-story homes in ${city}?`,
@@ -100,7 +101,7 @@ const path = `/lp/${page.slug}/`;
           <h1 id="lp-h1" class="lp-h1">Professional Gutter Guard Installation in {city}, {region}</h1>
           <p class="lp-sub">Spend Less Time Cleaning Your Gutters. Protect Your Home From Leaves, Pine Needles &amp; Debris.</p>
           <p class="lp-copy">
-            Upgrade your gutters with professionally installed stainless-steel micro-mesh protection designed to reduce debris buildup and help maintain proper water flow through the Pacific Northwest’s rainy seasons.
+            Protect your home from leaves, pine needles, and clogged gutters with premium {product.brand} {product.descriptor} by Gutterglove, professionally installed.
           </p>
 
           <div class="lp-rating">
@@ -113,7 +114,7 @@ const path = `/lp/${page.slug}/`;
           <ul class="lp-chips">
             <li class="lp-chip"><LpIcon name="shield" class="lp-ic" /> Licensed &amp; insured · locally owned and operated</li>
             <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> {warranties.workmanship}</li>
-            <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> {warranties.manufacturer}</li>
+            <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> <span>{warranties.manufacturer}<small>{warranties.shorelineShort}</small></span></li>
           </ul>
 
           <div class="lp-ctas">
@@ -123,10 +124,10 @@ const path = `/lp/${page.slug}/`;
 
           <figure class="lp-photo lp-hero-photo">
             <picture>
-              <source type="image/avif" srcset={`${heroPic.avif8} 800w, ${heroPic.avif} 1500w`} sizes="(min-width: 960px) 560px, 100vw" />
-              <source type="image/webp" srcset={`${heroPic.webp8} 800w, ${heroPic.webp} 1500w`} sizes="(min-width: 960px) 560px, 100vw" />
-              <img src={heroPic.jpg8} srcset={`${heroPic.jpg8} 800w, ${heroPic.jpg} 1500w`} sizes="(min-width: 960px) 560px, 100vw" width="1500" height="1000" loading="lazy" decoding="async" alt="Installer fitting stainless-steel micro-mesh gutter protection along a home’s gutter line" />
+              <source type="image/avif" srcset={srcset(img.meshCloseup, 'avif')} sizes="(min-width: 960px) 560px, 100vw" />
+              <img src={fallback(img.meshCloseup)} srcset={srcset(img.meshCloseup, 'webp')} sizes="(min-width: 960px) 560px, 100vw" width={img.meshCloseup.width} height={img.meshCloseup.height} loading="lazy" decoding="async" alt={img.meshCloseup.alt} />
             </picture>
+            <figcaption>{img.meshCloseup.caption}</figcaption>
           </figure>
         </div>
 
@@ -143,7 +144,7 @@ const path = `/lp/${page.slug}/`;
         <div class="lp-trust-item"><LpIcon name="shield" class="lp-ic" /><div><strong>Licensed &amp; insured</strong><span>Reg. {SITE.license}</span></div></div>
         <div class="lp-trust-item"><LpIcon name="pin" class="lp-ic" /><div><strong>Locally owned</strong><span>Lake Stevens, WA</span></div></div>
         <div class="lp-trust-item"><LpIcon name="wrench" class="lp-ic" /><div><strong>{wFirst}</strong><span>{wRest}</span></div></div>
-        <div class="lp-trust-item"><LpIcon name="shield" class="lp-ic" /><div><strong>{mFirst}</strong><span>{mRest}</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="shield" class="lp-ic" /><div><strong>{mFirst} parts warranty</strong><span>10 yrs near shorelines</span></div></div>
         <div class="lp-trust-item"><LpIcon name="check" class="lp-ic" /><div><strong>Free estimates</strong><span>No obligation</span></div></div>
       </div>
     </section>
@@ -199,11 +200,10 @@ const path = `/lp/${page.slug}/`;
         </div>
         <figure class="lp-photo">
           <picture>
-            <source type="image/avif" srcset={`${debrisPic.avif8} 800w, ${debrisPic.avif} 1500w`} sizes="(min-width: 960px) 540px, 100vw" />
-            <source type="image/webp" srcset={`${debrisPic.webp8} 800w, ${debrisPic.webp} 1500w`} sizes="(min-width: 960px) 540px, 100vw" />
-            <img src={debrisPic.jpg8} srcset={`${debrisPic.jpg8} 800w, ${debrisPic.jpg} 1500w`} sizes="(min-width: 960px) 540px, 100vw" width="1500" height="1000" loading="lazy" decoding="async" alt="Gutter packed with wet leaves and debris being cleared by hand" />
+            <source type="image/avif" srcset={`${job}-800.avif 800w, ${job}.avif 1400w`} sizes="(min-width: 960px) 540px, 100vw" />
+            <img src={`${job}-800.jpg`} srcset={`${job}-800.webp 800w, ${job}.webp 1400w`} sizes="(min-width: 960px) 540px, 100vw" width="1400" height="1400" loading="lazy" decoding="async" alt="Before and after gutter cleaning: a gutter packed with leaves, then cleared" />
           </picture>
-          <figcaption>A gutter full of leaves and needles. This is what guards are designed to prevent.</figcaption>
+          <figcaption>A real gutter cleaning we did: packed with leaves before, cleared after. Guards are designed to stop that buildup.</figcaption>
         </figure>
       </div>
     </section>
@@ -212,51 +212,15 @@ const path = `/lp/${page.slug}/`;
     <section class="lp-section lp-section--soft" aria-labelledby="lp-product-h">
       <div class="lp-wrap">
         <div class="lp-two lp-two--rev">
-          <div class="lp-diagram">
-            <svg viewBox="0 0 520 300" role="img" aria-label="Illustration: leaves and pine needles stay on top of the micro-mesh while rainwater passes through into the gutter">
-              <rect width="520" height="300" fill="#f7fafc" />
-              <!-- roof edge -->
-              <path d="M0 40 L300 40 L300 70 L0 120 Z" fill="#3b4652" />
-              <path d="M0 120 L300 70 L300 78 L0 128 Z" fill="#232b33" />
-              <!-- gutter trough -->
-              <path d="M290 150 L290 250 Q290 268 308 268 L478 268 Q496 268 496 250 L496 150" fill="none" stroke="#7f8c99" stroke-width="10" stroke-linejoin="round" />
-              <path d="M300 160 L300 248 Q300 258 310 258 L476 258 Q486 258 486 248 L486 160 Z" fill="#dff0fa" />
-              <!-- water in trough -->
-              <path d="M300 226 L486 226 L486 248 Q486 258 476 258 L310 258 Q300 258 300 248 Z" fill="#9fd1ee" />
-              <!-- mesh -->
-              <path d="M300 152 L496 152" stroke="#1f2a33" stroke-width="7" stroke-linecap="round" />
-              <g stroke="#556270" stroke-width="1.4">
-                <path d="M306 146 L306 158 M314 146 L314 158 M322 146 L322 158 M330 146 L330 158 M338 146 L338 158 M346 146 L346 158 M354 146 L354 158 M362 146 L362 158 M370 146 L370 158 M378 146 L378 158 M386 146 L386 158 M394 146 L394 158 M402 146 L402 158 M410 146 L410 158 M418 146 L418 158 M426 146 L426 158 M434 146 L434 158 M442 146 L442 158 M450 146 L450 158 M458 146 L458 158 M466 146 L466 158 M474 146 L474 158 M482 146 L482 158" />
-              </g>
-              <!-- debris resting on top -->
-              <g>
-                <path d="M338 142 q10-18 26-8 q-6 16-26 8z" fill="#b5651d" />
-                <path d="M392 141 q9-16 24-7 q-5 15-24 7z" fill="#8a5a2b" />
-                <path d="M434 141 q8-15 22-6 q-4 13-22 6z" fill="#c07a2c" />
-                <g stroke="#3e6b34" stroke-width="2.4" stroke-linecap="round">
-                  <path d="M360 140 l22-12 M368 142 l24-9 M416 140 l20-13 M424 142 l22-8 M452 141 l20-11" />
-                </g>
-              </g>
-              <!-- rain -->
-              <g stroke="#2f8fc7" stroke-width="3" stroke-linecap="round">
-                <path d="M318 40 l-6 20 M350 30 l-6 20 M382 38 l-6 20 M414 28 l-6 20 M446 38 l-6 20 M478 30 l-6 20" />
-              </g>
-              <g fill="none" stroke="#2f8fc7" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8">
-                <path d="M332 70 L332 218 M376 72 L376 218 M420 70 L420 218 M464 72 L464 218" />
-              </g>
-              <!-- labels -->
-              <g font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#17202a">
-                <text x="22" y="190">Leaves &amp; needles</text>
-                <text x="22" y="208">stay on top</text>
-                <path d="M120 186 L330 144" stroke="#17202a" stroke-width="1.2" fill="none" />
-                <text x="22" y="250">Rain passes through</text>
-                <text x="22" y="268">the mesh</text>
-                <path d="M150 252 L318 232" stroke="#17202a" stroke-width="1.2" fill="none" />
-              </g>
-            </svg>
-            <p>Illustration of how micro-mesh protection works. Not a photograph of an installation.</p>
-          </div>
+          <figure class="lp-photo">
+            <picture>
+              <source type="image/avif" srcset={srcset(img.howItWorks, 'avif')} sizes="(min-width: 960px) 540px, 100vw" />
+              <img src={fallback(img.howItWorks)} srcset={srcset(img.howItWorks, 'webp')} sizes="(min-width: 960px) 540px, 100vw" width={img.howItWorks.width} height={img.howItWorks.height} loading="lazy" decoding="async" alt={img.howItWorks.alt} />
+            </picture>
+            <figcaption>{img.howItWorks.caption}</figcaption>
+          </figure>
           <div>
+            <span class="lp-brandmark"><img src={img.logo.src} width={img.logo.width} height={img.logo.height} loading="lazy" decoding="async" alt={`${product.brand} logo`} /></span>
             <span class="lp-eyebrow">The solution</span>
             <h2 id="lp-product-h" class="lp-h2">Premium Gutter Protection Built for Pacific Northwest Weather</h2>
             <p class="lp-lead">We install {productPhrase}, a premium upgrade over open gutters and basic screens.</p>
@@ -269,6 +233,18 @@ const path = `/lp/${page.slug}/`;
               <li><LpIcon name="check" class="lp-ic" /> Can be installed on compatible existing gutter systems</li>
               <li><LpIcon name="check" class="lp-ic" /> Backed by long-term product warranty coverage</li>
             </ul>
+            <figure class="lp-photo lp-mobile-only">
+              <picture>
+                <source type="image/avif" srcset={srcset(img.meshCloseup, 'avif')} sizes="100vw" />
+                <img src={fallback(img.meshCloseup)} srcset={srcset(img.meshCloseup, 'webp')} sizes="100vw" width={img.meshCloseup.width} height={img.meshCloseup.height} loading="lazy" decoding="async" alt={img.meshCloseup.alt} />
+              </picture>
+              <figcaption>{img.meshCloseup.caption}</figcaption>
+            </figure>
+            <dl class="lp-specs">
+              {product.specs.map((row) => (
+                <div><dt>{row.label}</dt><dd>{row.value}</dd></div>
+              ))}
+            </dl>
           </div>
         </div>
 
@@ -280,11 +256,12 @@ const path = `/lp/${page.slug}/`;
           <div class="lp-warranty">
             <h3>{warranties.manufacturer}</h3>
             <p>{warranties.manufacturerNote}</p>
+            <p class="lp-shoreline">{warranties.shorelineNote}</p>
+            <p><a href={warranties.manufacturerTermsUrl} target="_blank" rel="noopener">Read the full manufacturer warranty (PDF)</a></p>
           </div>
         </div>
         <p class="lp-fine">
           Warranty coverage is subject to the written terms of each warranty. We’re happy to go over the details with you during your estimate.
-          {warranties.termsUrl && <> <a href={warranties.termsUrl}>Read the warranty terms.</a></>}
         </p>
       </div>
     </section>
@@ -300,6 +277,13 @@ const path = `/lp/${page.slug}/`;
           <li class="lp-step"><h3>Professional installation</h3><p>We prepare your existing gutters and install the guards neatly along the roofline.</p></li>
           <li class="lp-step"><h3>Final check &amp; clean-up</h3><p>We check water flow, walk the job with you and leave your property clean.</p></li>
         </ol>
+        <figure class="lp-photo lp-process-photo">
+          <picture>
+            <source type="image/avif" srcset={srcset(img.installation, 'avif')} sizes="(min-width: 960px) 720px, 100vw" />
+            <img src={fallback(img.installation)} srcset={srcset(img.installation, 'webp')} sizes="(min-width: 960px) 720px, 100vw" width={img.installation.width} height={img.installation.height} loading="lazy" decoding="async" alt={img.installation.alt} />
+          </picture>
+          <figcaption>{img.installation.caption}</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -311,7 +295,7 @@ const path = `/lp/${page.slug}/`;
         <div class="lp-why">
           <div class="lp-whyitem"><LpIcon name="wrench" class="lp-ic" /><div><h3>Hands-on with gutter systems</h3><p>Gutter cleaning, gutter brightening and gutter guard installation are core services for us, not a side job.</p></div></div>
           <div class="lp-whyitem"><LpIcon name="check" class="lp-ic" /><div><h3>Professional installation</h3><p>Every home is measured, prepared and installed with care, and we walk the finished job with you.</p></div></div>
-          <div class="lp-whyitem"><LpIcon name="shield" class="lp-ic" /><div><h3>Two layers of warranty</h3><p>{warranties.workmanship} from us, plus the {warranties.manufacturer.toLowerCase()} on qualifying products.</p></div></div>
+          <div class="lp-whyitem"><LpIcon name="shield" class="lp-ic" /><div><h3>Two layers of warranty</h3><p>{warranties.workmanship} from us, plus Gutterglove’s parts warranty on the product ({warranties.shorelineShort}; 40 years farther out).</p></div></div>
           <div class="lp-whyitem"><LpIcon name="ruler" class="lp-ic" /><div><h3>Transparent estimates</h3><p>You’ll know what’s included and what it costs before you decide. No surprises.</p></div></div>
           <div class="lp-whyitem"><LpIcon name="pin" class="lp-ic" /><div><h3>Locally owned</h3><p>We’re a Lake Stevens, WA business that serves {city} and nearby {page.nearby.slice(0, 3).join(', ')} homeowners.</p></div></div>
           <div class="lp-whyitem"><LpIcon name="clock" class="lp-ic" /><div><h3>Respect for your property</h3><p>We treat your home the way we’d treat our own and clean up before we leave.</p></div></div>
@@ -355,6 +339,7 @@ const path = `/lp/${page.slug}/`;
     <div class="lp-wrap">
       <p>{businessName} · Lake Stevens, WA · WA Contractor Reg. {SITE.license}</p>
       <p>Serving {city}, {page.nearby.join(', ')} &amp; the surrounding area · <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+      <p>LeafBlaster Pro and its logo are trademarks of their respective owner. We are an independent installation company.</p>
       <p>© <span data-year>2026</span> {businessName}. <a href="/">olsonlandscapingprowash.com</a></p>
     </div>
   </footer>

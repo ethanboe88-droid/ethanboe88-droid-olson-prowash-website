@@ -208,14 +208,24 @@
 .lp-benefits { display: grid; gap: 12px; margin-top: 18px; }
 .lp-benefits li { display: flex; gap: 10px; align-items: flex-start; }
 .lp-benefits .lp-ic { color: var(--lp-blue); margin-top: 3px; }
-.lp-diagram { background: #fff; border: 1px solid var(--lp-line); border-radius: var(--lp-radius); padding: 14px; }
-.lp-diagram svg { width: 100%; height: auto; display: block; }
-.lp-diagram p { font-size: 0.8rem; color: var(--lp-mute); margin-top: 8px; text-align: center; }
 .lp-warrantybox { display: grid; gap: 14px; margin-top: 28px; }
 .lp-warranty { background: #fff; border: 1px solid var(--lp-line); border-top: 4px solid var(--lp-blue); border-radius: var(--lp-radius); padding: 18px; }
 .lp-warranty h3 { font-size: 1.1rem; }
 .lp-warranty p { margin-top: 8px; font-size: 0.9rem; color: var(--lp-dim); }
 .lp-fine { margin-top: 14px; font-size: 0.78rem; color: var(--lp-mute); max-width: 80ch; }
+
+.lp-chip small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--lp-dim); line-height: 1.35; }
+.lp-brandmark { display: block; width: 200px; max-width: 70%; margin-bottom: 16px; padding: 12px 14px; background: #fff; border: 1px solid var(--lp-line); border-radius: var(--lp-radius); }
+.lp-specs { margin: 20px 0 0; border-top: 1px solid var(--lp-line); }
+.lp-specs > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--lp-line); font-size: 0.92rem; }
+.lp-specs dt { color: var(--lp-mute); }
+.lp-specs dd { margin: 0; font-weight: 600; text-align: right; }
+.lp-warranty p.lp-shoreline { font-weight: 600; color: var(--lp-text); }
+.lp-warranty a { color: var(--lp-blue-deep); font-weight: 600; text-underline-offset: 2px; }
+.lp-process-photo { max-width: 720px; margin: 26px auto 0; border-color: rgba(255,255,255,0.14); }
+
+.lp-mobile-only { margin-top: 20px; }
+@media (min-width: 960px) { .lp-mobile-only { display: none; } }
 
 /* ---------- process ---------- */
 .lp-steps { display: grid; gap: 14px; margin-top: 24px; counter-reset: lpstep; }
