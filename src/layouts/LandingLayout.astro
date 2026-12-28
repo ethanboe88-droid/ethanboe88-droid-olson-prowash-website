@@ -34,6 +34,14 @@ const gtagBoot = adsId
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
     </script>
+    <!-- Google Tag Manager for the ad pages. The gtm.start entry lets its page-view triggers fire. -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-KHDRCCRZ"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
