@@ -16,6 +16,8 @@ import {
   reviewStats,
   reviews,
   businessName,
+  financing,
+  reviewWidget
 } from '../../data/lp/gutterGuard';
 
 export function getStaticPaths() {
@@ -115,6 +117,7 @@ const path = `/lp/${page.slug}/`;
             <li class="lp-chip"><LpIcon name="shield" class="lp-ic" /> Licensed, bonded &amp; insured · locally owned and operated</li>
             <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> {warranties.workmanship}</li>
             <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> <span>{warranties.manufacturer}<small>{warranties.shorelineShort}</small></span></li>
+            <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> <a href="#financing">{financing.headline}*</a></li>
           </ul>
 
           <div class="lp-ctas">
@@ -165,6 +168,11 @@ const path = `/lp/${page.slug}/`;
             <a href={reviewStats.writeUrl} target="_blank" rel="noopener">Leave a review</a>
           </div>
         </div>
+        {reviewWidget.id && (
+          <div class="lp-widget" data-lp-widget={reviewWidget.src}>
+            <div id={`featurable-${reviewWidget.id}`} data-featurable-async></div>
+          </div>
+        )}
         {reviews.length > 0 && (
           <>
             <div class="lp-reviews">
@@ -288,6 +296,23 @@ const path = `/lp/${page.slug}/`;
       </div>
     </section>
 
+    <!-- ============ FINANCING ============ -->
+    <section id="financing" class="lp-section lp-section--soft lp-financing" aria-labelledby="lp-fin-h">
+      <div class="lp-wrap">
+        <span class="lp-eyebrow">Financing</span>
+        <h2 id="lp-fin-h" class="lp-h2">{financing.headline}*</h2>
+        <p class="lp-lead">{financing.body}</p>
+        <p class="lp-fin-cta">
+          {financing.prequalUrl ? (
+            <a class="lp-btn lp-btn--primary" href={financing.prequalUrl} target="_blank" rel="noopener">Prequalify for financing</a>
+          ) : (
+            <a class="lp-btn lp-btn--primary" href="#estimate">Get My Free Estimate <LpIcon name="arrow" class="lp-ic" /></a>
+          )}
+        </p>
+        <p class="lp-disclosure">{financing.disclosure}<a href={financing.termsUrl} target="_blank" rel="noopener">{financing.termsLabel}</a>.</p>
+      </div>
+    </section>
+
     <!-- ============ WHY US ============ -->
     <section class="lp-section" aria-labelledby="lp-why-h">
       <div class="lp-wrap">
@@ -354,6 +379,22 @@ const path = `/lp/${page.slug}/`;
   <script is:inline>
     (function () {
       document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+
+      // Third-party review widget: fetch it only when the visitor gets close.
+      var box = document.querySelector('[data-lp-widget]');
+      if (!box) return;
+      var load = function () {
+        var s = document.createElement('script');
+        s.src = box.getAttribute('data-lp-widget');
+        s.charset = 'UTF-8';
+        s.async = true;
+        document.body.appendChild(s);
+      };
+      if (!('IntersectionObserver' in window)) return load();
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+      }, { rootMargin: '700px 0px' });
+      io.observe(box);
     })();
   </script>
 </LandingLayout>

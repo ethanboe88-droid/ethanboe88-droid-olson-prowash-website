@@ -44,23 +44,23 @@ export const product = {
 };
 
 /** Manufacturer-supplied marketing assets (optimized copies; originals untouched).
- *  These are NOT photos of Olson jobs — captions say so. */
+ *  These are NOT photos of Olson jobs — never caption them as our work. */
 export const productImages = {
   logo: { src: '/images/lp/leafblaster-pro-logo.webp', width: 600, height: 253 },
   meshCloseup: {
     base: '/images/lp/leafblaster-mesh-closeup', widths: [800, 1500], width: 1500, height: 844,
     alt: 'Close-up of LeafBlaster Pro stainless-steel micro-mesh installed along a gutter below the shingles',
-    caption: 'LeafBlaster Pro micro-mesh. Product photo, not an Olson job.',
+    caption: 'LeafBlaster Pro® stainless-steel micro-mesh product photography.',
   },
   howItWorks: {
     base: '/images/lp/leafblaster-how-it-works', widths: [640, 1100], width: 1100, height: 1100,
     alt: 'Cutaway rendering of a gutter: rainwater passes through the micro-mesh into the gutter while leaves stay on top',
-    caption: 'How it works: water drops through the mesh while leaves stay on top. Manufacturer rendering.',
+    caption: 'Manufacturer illustration of micro-mesh water-flow technology.',
   },
   installation: {
     base: '/images/lp/leafblaster-installation', widths: [640, 1000], width: 1000, height: 667,
     alt: 'Installer fastening a micro-mesh gutter guard to the front edge of a gutter with a drill',
-    caption: 'Manufacturer photo of gutter guard installation. Not an Olson crew or job.',
+    caption: 'Manufacturer installation demonstration.',
   },
 };
 
@@ -118,3 +118,25 @@ export const LP_PAGES: LpPage[] = [
       'LeafBlaster Pro stainless-steel micro-mesh gutter guards, professionally installed in Bellevue, WA. Free, no-obligation estimate. Call 425-446-0547.',
   },
 ];
+
+/** Wisetack financing. This is Wisetack's pre-approved merchant wording
+ *  (wisetack.com/marketing-toolkit): don't paraphrase it, don't add rates or
+ *  "guaranteed approval" claims, and keep `disclosure` on the page wherever
+ *  financing is mentioned. */
+export const financing = {
+  headline: 'We offer financing',
+  body: 'We’ve partnered with Wisetack to offer our customers flexible financing options, so you can pay over time rather than all at once.',
+  /** Your Wisetack "Prequal Link". While empty, the button goes to the estimate form. */
+  prequalUrl: '',
+  disclosure:
+    '*All financing is subject to credit approval. Your terms may vary. Payment options through Wisetack are provided by our lending partners. For example, a $5,500 purchase could cost $253.54 per month for 24 months, based on a 9.9% APR, or $1,833.33 per month for 3 months, based on a 0% APR. Offers range from 0 to 35.9% APR based on amount requested and creditworthiness. Not all merchants and lending partners participate in 0% interest programs. Terms range from 3 - 120 months and may vary based on merchant, lending partner, or transaction size. State interest rate caps may apply. No prepaid finance charges or participation fees. See additional terms at ',
+  termsLabel: 'wisetack.com/faqs',
+  termsUrl: 'https://www.wisetack.com/faqs',
+};
+
+/** Featurable Google-review widget. It loads only when a visitor scrolls near
+ *  the reviews section. Set `id` to '' to remove it. */
+export const reviewWidget = {
+  id: 'fca01de7-f89b-47ce-93c9-3c36f4d36de1',
+  src: 'https://featurable.com/assets/bundle.js',
+};
