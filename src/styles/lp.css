@@ -409,6 +409,7 @@ html.lp-promo-over:has(body.lp):has(.lp-header--promo) { scroll-padding-top: 84p
   .lp-formcard { position: sticky; top: 88px; padding: 18px 22px 16px; }
 }
 .lp-br-m { display: none; }
+.lp-hero-shot { display: none; }
 
 /* ---------- bottom bar: slides away when it would get in the way ---------- */
 .lp-bar-auto .lp-sticky { transition: transform 0.25s ease, visibility 0s; }
@@ -450,6 +451,19 @@ html.lp-promo-over:has(body.lp):has(.lp-header--promo) { scroll-padding-top: 84p
   .lp-hero { padding: 22px 0 32px; }
   .lp-hero .lp-ctas { display: none; }
   .lp-hero-grid { gap: 20px; }
+
+  /* small product photo under the headline; caption sits on the picture to save space */
+  .lp-hero-shot { display: block; position: relative; margin-top: 12px; border-radius: 12px; background: #3a3f45; }
+  .lp-hero-shot img { width: 100%; aspect-ratio: 2 / 1; max-height: 168px; object-fit: cover; }
+  .lp-hero-shot figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 8px 5px; background: linear-gradient(180deg, transparent, rgba(8, 12, 18, 0.82)); color: #fff; font-size: 0.6rem; line-height: 1.3; text-align: left; }
+  /* review score stays high: it sits between the photo and the paragraph */
+  .lp-hero-grid > div:first-child { display: flex; flex-direction: column; }
+  .lp-hero .lp-rating { margin-top: 10px; padding-top: 7px; padding-bottom: 7px; }
+  .lp-hero .lp-copy { order: 1; }
+  .lp-hero .lp-chips { order: 2; }
+  .lp-hero .lp-chip { padding-top: 9px; padding-bottom: 9px; }
+  /* that photo is now at the top, so it isn't repeated further down on phones */
+  .lp-two--rev > div > .lp-mobile-only { display: none; }
   .lp-sub { font-size: 1.07rem; margin-top: 12px; }
   .lp-copy { font-size: 0.95rem; }
 

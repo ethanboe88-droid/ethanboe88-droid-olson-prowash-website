@@ -34,6 +34,8 @@ const img = productImages;
 const srcset = (p: { base: string; widths: number[] }, ext: string) =>
   p.widths.map((w) => `${p.base}-${w}.${ext} ${w}w`).join(', ');
 const fallback = (p: { base: string; widths: number[] }) => `${p.base}-${p.widths[0]}.webp`;
+// Smaller 2:1 crop of the mesh close-up for the top of the page on phones.
+const phoneShot = { base: '/images/lp/leafblaster-mesh-mobile', widths: [720, 1080] };
 // A real before/after from our own gallery (existing file, served as-is).
 const job = '/images/ba-gutter-1';
 
@@ -131,6 +133,16 @@ const path = `/lp/${page.slug}/`;
           )}
           <h1 id="lp-h1" class="lp-h1">Professional Gutter Guard Installation in {city}, {region}</h1>
           <p class="lp-sub">Spend Less Time Cleaning Your Gutters. Protect Your Home From Leaves, Pine Needles &amp; Debris.</p>
+          {/* Phones only. The real files sit behind a media query, so larger
+              screens download nothing for this. */}
+          <figure class="lp-photo lp-hero-shot">
+            <picture>
+              <source media="(max-width: 639px)" type="image/avif" srcset={srcset(phoneShot, 'avif')} sizes="calc(100vw - 40px)" />
+              <source media="(max-width: 639px)" type="image/webp" srcset={srcset(phoneShot, 'webp')} sizes="calc(100vw - 40px)" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" width="720" height="360" decoding="async" fetchpriority="high" alt={img.meshCloseup.alt} />
+            </picture>
+            <figcaption>{img.meshCloseup.caption}</figcaption>
+          </figure>
           <p class="lp-copy">
             Protect your home from leaves, pine needles, and clogged gutters with premium {product.brand} {product.descriptor} by Gutterglove, professionally installed.
           </p>
