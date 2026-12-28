@@ -165,7 +165,7 @@ const path = `/lp/${page.slug}/`;
 
         <div id="estimate" aria-label="Free estimate request">
           {promoOn && (
-            <p class="lp-formoffer lp-promo-only"><strong>{promo.deal}</strong> qualifying gutter guard installation + full gutter cleaning included. Request your estimate by {promo.endsShort}.</p>
+            <p class="lp-formoffer lp-promo-only"><strong>{promo.deal}</strong> <span>qualifying gutter guard installation + full gutter cleaning included.</span> <span class="lp-fo-by">Request your estimate by {promo.endsShort}.</span></p>
           )}
           <LpForm city={city} slug={page.slug} idSuffix="top" />
         </div>
@@ -393,7 +393,7 @@ const path = `/lp/${page.slug}/`;
     <section class="lp-final" aria-labelledby="lp-final-h">
       <div class="lp-wrap">
         {christmasTheme && <LpIcon name="star" class="lp-sparkle" />}
-        {promoOn && <p class="lp-final-kicker lp-promo-only">{promo.name}<strong>{promo.deal}</strong><span>{promo.what} {promo.plus}</span></p>}
+        {promoOn && <p class="lp-final-kicker lp-promo-only">{promo.name}<strong>{promo.deal}</strong><span>{promo.what} <br class="lp-br-m" />{promo.plus}</span></p>}
         <h2 id="lp-final-h">Ready to stop cleaning your gutters?</h2>
         <p>
           {christmasTheme ? 'Give your home the gift of gutter protection this Christmas. ' : ''}Request your free, no-obligation {city} estimate today.
@@ -451,6 +451,42 @@ const path = `/lp/${page.slug}/`;
         return true;
       };
       if (tick()) timer = setInterval(tick, 1000);
+    })();
+  </script>
+
+  <script is:inline>
+    // Phones and tablets: tuck the bottom bar away whenever it would repeat or
+    // cover what is already on screen (header offer, the form, final buttons).
+    (function () {
+      var bar = document.querySelector('.lp-sticky');
+      if (!bar) return;
+      var offer = document.querySelector('.lp-promo .lp-btn');
+      var card = document.querySelector('.lp-formcard');
+      var last = document.querySelector('.lp-final .lp-ctas');
+      var queued = false;
+      var update = function () {
+        queued = false;
+        var vh = window.innerHeight;
+        var box = function (el) { return el && el.offsetHeight ? el.getBoundingClientRect() : null; };
+        var o = box(offer), c = box(card), f = box(last);
+        var off =
+          (o && o.bottom > 0) ||
+          (c && c.top < vh * 0.55 && c.bottom > vh * 0.5) ||
+          (f && f.top < vh - 40 && f.bottom > 0) ||
+          window.scrollY + vh >= document.documentElement.scrollHeight - 40 ||
+          (card && card.contains(document.activeElement));
+        bar.classList.toggle('lp-sticky--off', !!off);
+      };
+      var queue = function () {
+        if (!queued) { queued = true; window.requestAnimationFrame(update); }
+      };
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      window.addEventListener('load', queue);
+      document.addEventListener('focusin', update);
+      document.addEventListener('focusout', function () { setTimeout(update, 150); });
+      update();
+      document.body.classList.add('lp-bar-auto');
     })();
   </script>
 
