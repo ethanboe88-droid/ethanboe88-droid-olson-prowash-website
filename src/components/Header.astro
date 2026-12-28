@@ -3,24 +3,27 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { NAV_LINKS, SITE } from '../data/site';
 
+// Warranty sits in the top bar only, so the footer and 404 lists stay as they were.
+const headerLinks = [...NAV_LINKS, { label: 'Warranty', href: '/warranty/' }];
+
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header id="site-header" class="fixed inset-x-0 top-0 z-50" transition:name="site-header">
   <div class="header-inner">
-    <div class="container-x flex h-[76px] items-center justify-between gap-4">
+    <div class="container-x flex h-[76px] items-center justify-between gap-4 lg:gap-2 xl:gap-4">
       <a href="/" class="shrink-0" aria-label={`${SITE.name} — home`}>
         <Logo variant="header" />
       </a>
 
-      <nav id="primary-nav" class="relative hidden items-center gap-1 lg:flex" aria-label="Primary">
-        {NAV_LINKS.map((link) => (
+      <nav id="primary-nav" class="relative hidden items-center lg:flex xl:gap-1" aria-label="Primary">
+        {headerLinks.map((link) => (
           <a
             href={link.href}
             data-nav
             aria-current={isActive(link.href) ? 'page' : undefined}
             class:list={[
-              'relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
+              'relative rounded-full px-2 py-2 text-[13px] font-medium xl:px-3.5 xl:text-sm transition-colors',
               isActive(link.href) ? 'text-text is-active' : 'text-text-dim hover:text-text',
             ]}
           >
@@ -31,13 +34,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
               style="background: var(--jet-gradient); background-size:200% 100%; transition: transform .32s var(--ease-out), width .32s var(--ease-out), opacity .2s;"></span>
       </nav>
 
-      <div class="hidden items-center gap-2.5 lg:flex">
-        <a href={SITE.portalUrl} target="_blank" rel="noopener" class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-text-dim hover:text-text">
+      <div class="hidden items-center gap-2 lg:flex xl:gap-2.5">
+        <a href={SITE.portalUrl} target="_blank" rel="noopener" class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] xl:text-sm font-medium text-text-dim hover:text-text">
           Customer Portal
           <Icon name="arrowUpRight" class="h-3.5 w-3.5 text-jet-hi" />
         </a>
         <span class="h-4 w-px shrink-0 bg-hairline" aria-hidden="true"></span>
-        <a href={SITE.phoneHref} class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-text-dim hover:text-text">
+        <a href={SITE.phoneHref} class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[13px] xl:text-sm font-medium text-text-dim hover:text-text">
           <Icon name="phone" class="h-4 w-4 text-jet-hi" />
           {SITE.phone}
         </a>
@@ -54,7 +57,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
   <div id="mobile-menu" class="mobile-menu container-x lg:hidden" hidden>
     <nav class="flex flex-col gap-1 pb-5 pt-2" aria-label="Mobile">
-      {NAV_LINKS.map((link) => (
+      {headerLinks.map((link) => (
         <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}
           class:list={[
             'rounded-xl px-4 py-3 text-base font-medium transition-colors',

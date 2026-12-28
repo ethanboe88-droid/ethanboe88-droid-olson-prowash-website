@@ -79,7 +79,7 @@ const path = `/lp/${page.slug}/`;
     <div class="lp-wrap lp-header-row">
       <a href={path} aria-label={`${businessName} — gutter guard installation`}><LpLogo /></a>
       <p class="lp-header-trust">
-        <strong>Licensed &amp; insured</strong><br />
+        <strong>Licensed, bonded &amp; insured</strong><br />
         WA Contractor Reg. {SITE.license}
       </p>
       <div class="lp-header-actions">
@@ -112,7 +112,7 @@ const path = `/lp/${page.slug}/`;
           </div>
 
           <ul class="lp-chips">
-            <li class="lp-chip"><LpIcon name="shield" class="lp-ic" /> Licensed &amp; insured · locally owned and operated</li>
+            <li class="lp-chip"><LpIcon name="shield" class="lp-ic" /> Licensed, bonded &amp; insured · locally owned and operated</li>
             <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> {warranties.workmanship}</li>
             <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> <span>{warranties.manufacturer}<small>{warranties.shorelineShort}</small></span></li>
           </ul>
@@ -141,7 +141,7 @@ const path = `/lp/${page.slug}/`;
     <section class="lp-trust" aria-label="Why homeowners trust us">
       <div class="lp-wrap lp-trust-grid">
         <div class="lp-trust-item"><LpIcon name="star" class="lp-ic" /><div><strong>{reviewStats.rating} on Google</strong><span>{reviewStats.count} reviews</span></div></div>
-        <div class="lp-trust-item"><LpIcon name="shield" class="lp-ic" /><div><strong>Licensed &amp; insured</strong><span>Reg. {SITE.license}</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="shield" class="lp-ic" /><div><strong>Licensed, bonded &amp; insured</strong><span>Reg. {SITE.license}</span></div></div>
         <div class="lp-trust-item"><LpIcon name="pin" class="lp-ic" /><div><strong>Locally owned</strong><span>Lake Stevens, WA</span></div></div>
         <div class="lp-trust-item"><LpIcon name="wrench" class="lp-ic" /><div><strong>{wFirst}</strong><span>{wRest}</span></div></div>
         <div class="lp-trust-item"><LpIcon name="shield" class="lp-ic" /><div><strong>{mFirst} parts warranty</strong><span>10 yrs near shorelines</span></div></div>
@@ -252,6 +252,7 @@ const path = `/lp/${page.slug}/`;
           <div class="lp-warranty">
             <h3>{warranties.workmanship}</h3>
             <p>{warranties.workmanshipNote} If there’s a problem with how it was installed, you deal with the people who did the work.</p>
+            <p><a href="/warranty/" target="_blank" rel="noopener">Read our workmanship warranty</a></p>
           </div>
           <div class="lp-warranty">
             <h3>{warranties.manufacturer}</h3>

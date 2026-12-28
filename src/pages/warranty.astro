@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import JetDivider from '../components/JetDivider.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+
+// This page is intentionally NOT indexed: `noindex` below, and it is excluded
+// from the sitemap in astro.config.mjs.
+
+const manufacturerPdf =
+  'https://leafblasterpro.com/wp-content/uploads/2025/07/LeafBlaster-Pro-40-YEAR-LIMITED-PARTS-WARRANTY-Updated-7.1.2025.pdf';
+
+const manufacturerPoints = [
+  { k: 'Who provides it', v: 'Gutterglove, Inc., the maker of LeafBlaster Pro.' },
+  { k: 'Term', v: '40 years from the original installation date.' },
+  { k: 'Near water', v: 'Reduced to 10 years for any property within 5 miles of a shoreline, including lakes, seas and oceans. That includes many homes near Puget Sound, Lake Washington, Lake Sammamish and Lake Stevens.' },
+  { k: 'What it covers', v: 'Defects in manufactured parts. Parts only: no labor, hardware or shipping.' },
+  { k: 'Transfer', v: 'Transferable to a subsequent owner of the home.' },
+  { k: 'Keep your paperwork', v: 'Keep the warranty document with your original receipt. The manufacturer states the warranty is void without them.' },
+  { k: 'Claims', v: 'Within 90 days of discovering a defect: Gutterglove at 877-662-5644 or customerservice@gutterglove.com.' },
+];
+
+// Olson workmanship warranty. Edit the wording here.
+const terms: { title: string; intro?: string; items?: string[]; outro?: string }[] = [
+  {
+    title: '1. What this warranty covers',
+    intro: `${SITE.legalName} ("Olson", "we") warrants the workmanship of gutter guard installations we perform for 3 years from the date the installation is completed. This warranty covers only:`,
+    items: [
+      'Gutter guards that come loose, lift, separate or fall because of how we installed them.',
+      'Other problems caused by something we did wrong while installing the guards.',
+    ],
+    outro: 'Nothing else is covered.',
+  },
+  {
+    title: '2. What we will do',
+    intro: 'For a covered problem we will repair or reinstall the affected area at no charge for labor or installation materials. We choose the appropriate repair.',
+  },
+  {
+    title: '3. What is not covered',
+    intro: 'This warranty does not cover problems caused by or consisting of:',
+    items: [
+      'Defects in the gutter guard product itself. Those fall under the manufacturer warranty.',
+      'Weather and natural events: windstorms, hail, heavy snow or ice, ice dams, flooding, fire, lightning, earthquakes or other acts of God.',
+      'Falling trees or branches, or impact from any object.',
+      'Damage by animals, birds, insects or rodents.',
+      'Damage from ladders, foot traffic, pressure washing, roofing, painting, solar, holiday lighting or other work done by anyone other than us.',
+      'Any repair, alteration, removal or reinstallation of the guards by anyone other than us.',
+      'Normal maintenance: leaves, needles, seeds, moss, algae, pollen, sap, roof granules or droppings collecting on top of the guards. Occasional brushing or rinsing is expected and is not a defect.',
+      'Clogged downspouts or underground drain lines.',
+      'Overflow from unusually heavy rainfall, or from roof areas and valleys that send more water than the gutter system can carry.',
+      'Existing conditions: the age, size, pitch or condition of your gutters, downspouts, fascia, soffits or roof, including rot, sagging or repairs you declined.',
+      'Appearance changes that do not affect function, such as fading, staining, oxidation or streaks.',
+      'Settling or movement of the building, misuse, neglect, vandalism or accidental damage.',
+      'Indirect or consequential damage, including to interiors, foundations, landscaping or personal property, and mold or mildew, except where the law does not allow this exclusion.',
+    ],
+  },
+  {
+    title: '4. Your responsibilities',
+    items: [
+      'Pay for the installation in full.',
+      'Keep your invoice showing the installation date and address.',
+      'Tell us within 30 days of noticing a problem.',
+      'Give us safe access to inspect and repair before anyone else works on the guards.',
+      'Keep your roof, gutters and downspouts reasonably maintained.',
+    ],
+  },
+  {
+    title: '5. How to make a claim',
+    intro: `Call ${SITE.phone} or email ${SITE.email} with your name, the property address, the installation date, a description of the problem and photos if you can take them safely from the ground. We aim to respond within 5 business days to arrange an inspection.`,
+    outro: 'If the inspection shows the problem is not covered, we will explain why and quote any repair before doing it. Any service visit fee will be told to you before we come out.',
+  },
+  {
+    title: '6. Transfer to a new owner',
+    intro: 'If you sell your home, the rest of the 3-year term may be transferred once to the new owner. Send us written notice with the new owner’s name and contact details within 30 days of the sale.',
+  },
+  {
+    title: '7. Limits',
+    intro: 'This is the only express warranty Olson gives for gutter guard installation workmanship. Our total liability under it will not exceed the amount you paid for the installation. It does not promise that gutters will never need maintenance or that no debris will ever enter them.',
+    outro: 'Nothing in this warranty limits any right you have under Washington law that cannot be waived or limited.',
+  },
+];
+---
+<BaseLayout
+  title="Gutter Guard Warranty Information | Olson Pro Wash"
+  description="Olson Pro Wash 3-year installation workmanship warranty and the LeafBlaster Pro manufacturer parts warranty."
+  canonical="/warranty/"
+  noindex={true}
+>
+  <PageHero
+    eyebrow="Gutter guards"
+    title="Warranty <span class='text-jet-grad'>information</span>"
+    intro="Two separate warranties protect a gutter guard installation: ours covers the installation work, and the manufacturer's covers the product."
+    crumbs={[{ label: 'Warranty' }]}
+  />
+
+  <section class="section">
+    <div class="container-x grid gap-5 sm:grid-cols-2">
+      <div class="panel flex flex-col items-start p-6 sm:p-7">
+        <span class="grid h-11 w-11 place-items-center rounded-xl border border-hairline bg-white/[0.03] text-jet-hi"><Icon name="shield" class="h-5 w-5" /></span>
+        <h2 class="mt-4 font-display text-lg font-bold text-text">3-Year Installation Workmanship Warranty</h2>
+        <p class="mb-5 mt-2 text-sm leading-relaxed text-text-dim">Provided by Olson. Covers how the gutter guards were installed.</p>
+        <a href="#workmanship" class="btn btn-primary mt-auto text-sm">Read our warranty</a>
+      </div>
+      <div class="panel flex flex-col items-start p-6 sm:p-7">
+        <span class="grid h-11 w-11 place-items-center rounded-xl border border-hairline bg-white/[0.03] text-jet-hi"><Icon name="check" class="h-5 w-5" /></span>
+        <h2 class="mt-4 font-display text-lg font-bold text-text">LeafBlaster Pro® Manufacturer Warranty</h2>
+        <p class="mb-5 mt-2 text-sm leading-relaxed text-text-dim">40-year limited parts warranty from Gutterglove, reduced to 10 years within 5 miles of a shoreline.</p>
+        <a href={manufacturerPdf} target="_blank" rel="noopener" class="btn btn-primary mt-auto text-sm">View the warranty (PDF) <Icon name="arrowUpRight" class="h-4 w-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <JetDivider />
+
+  <section id="workmanship" class="section scroll-mt-20 bg-ink-1/50">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <SectionHeading eyebrow="From Olson" title="3-Year Installation Workmanship Warranty" />
+      <div class="space-y-5">
+        {terms.map((s) => (
+          <div class="panel p-6 sm:p-7">
+            <h3 class="font-display text-base font-bold text-text">{s.title}</h3>
+            {s.intro && <p class="mt-2 text-sm leading-relaxed text-text-dim">{s.intro}</p>}
+            {s.items && (
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-text-dim">
+                {s.items.map((item) => <li>{item}</li>)}
+              </ul>
+            )}
+            {s.outro && <p class="mt-3 text-sm leading-relaxed text-text-dim">{s.outro}</p>}
+          </div>
+        ))}
+        <p class="text-xs leading-relaxed text-text-mute">{SITE.legalName} · WA Contractor Registration #{SITE.license}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="manufacturer" class="section">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <SectionHeading eyebrow="From the manufacturer" title="LeafBlaster Pro® parts warranty" />
+      <div>
+        <dl class="divide-y divide-hairline overflow-hidden rounded-2xl border border-hairline">
+          {manufacturerPoints.map((p) => (
+            <div class="grid gap-1 bg-ink-1 p-5 sm:grid-cols-[170px_1fr] sm:gap-5 sm:p-6">
+              <dt class="font-display text-sm font-semibold uppercase tracking-eyebrow text-jet-hi">{p.k}</dt>
+              <dd class="break-words text-sm leading-relaxed text-text-dim">{p.v}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-4 text-sm leading-relaxed text-text-dim">This is a summary. The manufacturer’s document has the full terms and exclusions, and it controls.</p>
+        <a href={manufacturerPdf} target="_blank" rel="noopener" class="btn btn-ghost mt-5 text-sm">View the full manufacturer warranty (PDF) <Icon name="arrowUpRight" class="h-4 w-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Questions about your warranty?"
+    sub={`Call ${SITE.phone} and we will walk you through it.`}
+  />
+</BaseLayout>
