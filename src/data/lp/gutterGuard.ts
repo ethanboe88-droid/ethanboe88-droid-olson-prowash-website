@@ -147,14 +147,15 @@ export const reviewWidget = {
 export const promo = {
   enabled: true,
   name: '2027 New Year’s Special',
-  headline: 'Full Gutter Cleaning Included',
-  detail: 'With every gutter guard installation.',
+  deal: '10% OFF',
+  what: 'Gutter Guard Installation',
+  plus: '+ Full Gutter Cleaning Included',
   /** 11:59 PM Pacific (standard time, UTC-8). */
   ends: '2027-01-15T23:59:00-08:00',
-  endsLabel: 'January 15, 2027',
   endsShort: 'Jan 15',
   cta: 'Claim My New Year’s Offer',
-  terms: 'Request your estimate by 11:59 PM Pacific on January 15, 2027 to qualify. Installation can be scheduled after that date.',
+  stickyCta: 'Claim 10% Off',
+  terms: '10% off applies to qualifying gutter guard installations only, not gutter repairs or other services. Request your estimate by 11:59 PM Pacific on January 15, 2027 to qualify. Installation may be scheduled after that date.',
 };
 
 /** What is done on every installation. */

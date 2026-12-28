@@ -87,31 +87,27 @@ const path = `/lp/${page.slug}/`;
     </script>
   )}
 
-  <!-- ============ HEADER ============ -->
-  <header class="lp-header">
+  <!-- ============ HEADER (company identity + seasonal offer) ============ -->
+  <header class:list={['lp-header', promoOn && 'lp-header--promo']}>
     {christmasTheme && <div class="lp-lights" aria-hidden="true"></div>}
-    <div class="lp-wrap lp-header-row">
-      <a href={path} aria-label={`${businessName} — gutter guard installation`}><LpLogo /></a>
+    <div class="lp-wrap lp-header-grid">
+      <a class="lp-header-logo" href={path} aria-label={`${businessName} — gutter guard installation`}><LpLogo /></a>
       <p class="lp-header-trust">
-        <strong>Licensed, bonded &amp; insured</strong><br />
-        WA Contractor Reg. {SITE.license}
+        <strong>Licensed, bonded &amp; insured</strong>
+        <span>WA <span class="lp-reg-word">Contractor</span> Reg. {SITE.license}</span>
       </p>
       <div class="lp-header-actions">
         <a class="lp-phone" href={SITE.phoneHref}><LpIcon name="phone" class="lp-ic" /> {SITE.phone}</a>
-        <a class="lp-phone-icon" href={SITE.phoneHref} aria-label={`Call ${SITE.phone}`}><LpIcon name="phone" class="lp-ic" /></a>
-        <a class="lp-btn lp-btn--primary" href="#estimate">Free Estimate</a>
+        <a class:list={['lp-btn', 'lp-btn--primary', 'lp-header-est', promoOn && 'lp-std-only']} href="#estimate">Free Estimate</a>
       </div>
-    </div>
-  </header>
-
-  <main id="lp-main">
-    {promoOn && (
-      <section class="lp-promo lp-promo-only" data-lp-promo={promo.ends} aria-label={promo.name}>
-        <div class="lp-wrap lp-promo-row">
+      {promoOn && (
+        <div class="lp-promo lp-promo-only" data-lp-promo={promo.ends} role="region" aria-label={promo.name}>
           <div class="lp-promo-copy">
-            <p class="lp-promo-kicker">{promo.name}</p>
-            <p class="lp-promo-title">{promo.headline}</p>
-            <p class="lp-promo-sub">{promo.detail} <span>Limited-time offer, ends {promo.endsLabel}.</span></p>
+            <p class="lp-promo-kicker">{promo.name} <span>· Ends {promo.endsShort}</span></p>
+            <p class="lp-promo-deal">
+              <strong>{promo.deal}</strong>
+              <span>{promo.what}<br />{promo.plus}</span>
+            </p>
           </div>
           <div class="lp-count" role="timer" aria-label="Time left in this offer">
             <div><b data-lp-unit="d">--</b><span>Days</span></div>
@@ -121,9 +117,11 @@ const path = `/lp/${page.slug}/`;
           </div>
           <a class="lp-btn lp-btn--gold" href="#estimate">{promo.cta}</a>
         </div>
-      </section>
-    )}
+      )}
+    </div>
+  </header>
 
+  <main id="lp-main">
     <!-- ============ HERO ============ -->
     <section class="lp-hero" aria-labelledby="lp-h1">
       <div class="lp-wrap lp-hero-grid">
@@ -167,7 +165,7 @@ const path = `/lp/${page.slug}/`;
 
         <div id="estimate" aria-label="Free estimate request">
           {promoOn && (
-            <p class="lp-formoffer lp-promo-only"><strong>{promo.name}:</strong> {promo.headline.toLowerCase()} when you request your estimate by {promo.endsShort}.</p>
+            <p class="lp-formoffer lp-promo-only"><strong>{promo.deal}</strong> qualifying gutter guard installation + full gutter cleaning included. Request your estimate by {promo.endsShort}.</p>
           )}
           <LpForm city={city} slug={page.slug} idSuffix="top" />
         </div>
@@ -395,7 +393,7 @@ const path = `/lp/${page.slug}/`;
     <section class="lp-final" aria-labelledby="lp-final-h">
       <div class="lp-wrap">
         {christmasTheme && <LpIcon name="star" class="lp-sparkle" />}
-        {promoOn && <p class="lp-final-kicker lp-promo-only">{promo.name} · {promo.headline}</p>}
+        {promoOn && <p class="lp-final-kicker lp-promo-only">{promo.name}<strong>{promo.deal}</strong><span>{promo.what} {promo.plus}</span></p>}
         <h2 id="lp-final-h">Ready to stop cleaning your gutters?</h2>
         <p>
           {christmasTheme ? 'Give your home the gift of gutter protection this Christmas. ' : ''}Request your free, no-obligation {city} estimate today.
@@ -422,7 +420,11 @@ const path = `/lp/${page.slug}/`;
   <!-- Sticky call / estimate bar (phones only) -->
   <div class="lp-sticky" role="region" aria-label="Contact">
     <a class="lp-btn lp-btn--call" href={SITE.phoneHref}><LpIcon name="phone" class="lp-ic" /> Call Now</a>
-    <a class="lp-btn lp-btn--primary" href="#estimate">Free Estimate</a>
+    <a class="lp-btn lp-btn--primary" href="#estimate">
+      {promoOn ? (
+        <><span class="lp-promo-only">{promo.stickyCta}</span><span class="lp-std-only">Free Estimate</span></>
+      ) : 'Free Estimate'}
+    </a>
   </div>
 
   <script is:inline>
