@@ -1,0 +1,13 @@
+---
+// Wisetack's wording and disclosure must stay together wherever financing is mentioned.
+import { financing } from '../../data/lp/gutterGuard';
+---
+<section class="section">
+  <div class="container-x max-w-3xl">
+    <span class="eyebrow">Financing</span>
+    <h2 class="mt-3 font-display text-2xl font-extrabold text-text">{financing.headline}*</h2>
+    <p class="mt-3 text-lg leading-relaxed text-text-dim">{financing.body}</p>
+    <p class="mt-5"><a href="/contact/#quote" class="btn btn-primary">Get a Free Quote</a></p>
+    <p class="mt-5 text-xs leading-relaxed text-text-mute">{financing.disclosure}<a href={financing.termsUrl} target="_blank" rel="noopener" class="link-underline">{financing.termsLabel}</a>.</p>
+  </div>
+</section>

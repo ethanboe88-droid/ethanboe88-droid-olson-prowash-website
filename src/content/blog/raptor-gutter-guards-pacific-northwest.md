@@ -1,20 +1,21 @@
 ---
-title: "Why We Install Raptor Stainless Steel Gutter Guards in the Pacific Northwest"
-description: "Fir needles, roof grit and nine months of rain break most gutter guards. Here is why Olson Pro Wash installs Raptor Type 304 stainless micro-mesh — and how it holds up here."
+title: "Why We Install LeafBlaster Pro Stainless Steel Gutter Guards in the Pacific Northwest"
+description: "Fir needles, roof grit and nine months of rain break most gutter guards. Here is why Olson Pro Wash installs LeafBlaster Pro stainless-steel micro-mesh."
 pubDate: 2026-08-29
+updatedDate: 2026-12-29
 heroImage: "/images/p-gutterguard.jpg"
-heroAlt: "Raptor stainless steel micro-mesh gutter guard being fitted to a shingle roof in Snohomish County"
+heroAlt: "Gutter guard being fitted to a shingle roof in Snohomish County"
 category: "Gutter Guards"
 author: "Olson Pro Wash"
 readingTime: "7 min read"
-tags: ["gutter guards", "raptor", "gutter cleaning", "snohomish county", "micro-mesh"]
-keywords: "raptor gutter guard pacific northwest, stainless steel micro-mesh gutter guard, best gutter guard for pine needles washington, raptor gutter guard installer snohomish county"
+tags: ["gutter guards", "leafblaster pro", "gutter cleaning", "snohomish county", "micro-mesh"]
+keywords: "leafblaster pro gutter guard pacific northwest, stainless steel micro-mesh gutter guard, best gutter guard for pine needles washington, gutter guard installer snohomish county"
 ---
 
 Around Lake Stevens, an open gutter is a part-time job. Fir and cedar needles knit into a mat,
 maple seeds and blossoms pile up in spring, and roof grit washes down all winter. Most gutter
 "protection" on the market can't handle that combination. After trying the usual options, the one
-we now put on customers' homes is **Raptor stainless steel micro-mesh** — and here is the
+we now put on customers' homes is **LeafBlaster Pro stainless-steel micro-mesh** — and here is the
 reasoning.
 
 ## The three ways gutter guards fail here
@@ -31,81 +32,74 @@ also bolt to the roof, which can void a shingle warranty.
 **Plastic and aluminum screens.** The holes are far too big to stop fir needles. They keep out
 maple leaves and tennis balls; everything finer sifts right through and packs the trough anyway.
 
-## What Raptor is
+## What LeafBlaster Pro is
 
-Raptor is a **contractor-grade micro-mesh** guard. The filtering surface is a
-**Type 304 stainless steel mesh with roughly 900 openings per square inch**, set into an
-**aluminum frame** with a patented raised **V-bend** down the length of each panel.
+LeafBlaster Pro is a **stainless-steel micro-mesh** gutter guard made by Gutterglove Inc.
 
-| Feature | Spec | Why it matters here |
-| --- | --- | --- |
-| Mesh material | Type 304 stainless steel | Rustproof — handles Puget Sound marine air and roof-grit abrasion |
-| Mesh density | ~900 openings per sq. in. | Fine enough to stop fir needles, seed pods and shingle grit |
-| Frame | Aluminum with patented V-bend | Stiffens the mesh so it carries snow load without sagging |
-| Front edge | Patented trough / lip | Pulls water off the mesh and *into* the gutter in heavy rain |
-| Fasteners | Stainless self-tapping screws | Screwed to the gutter, not stapled or glued |
-| Warranty | 25-year manufacturer warranty | Backed for the long haul; we add our workmanship guarantee |
+![Close-up of LeafBlaster Pro stainless-steel micro-mesh installed along a gutter below the shingles](/images/lp/leafblaster-mesh-closeup-800.webp)
 
-The V-bend does two jobs. It adds rigidity so the panel doesn't oil-can or sag between hangers,
-and it keeps flat debris — leaves, blossom, needle mats — from lying flush against the mesh where
-it can seal off water. Debris that lands on Raptor tends to dry out, get light, and blow or wash
-off.
+*LeafBlaster Pro® stainless-steel micro-mesh product photography.*
+
+| Feature | Spec |
+| --- | --- |
+| Product | Stainless-steel micro-mesh gutter guard |
+| Manufacturer | Gutterglove Inc. |
+| Size | 5-inch |
+| Finish | Mill finish |
+| Mesh | 30 mesh |
+| Installation | Professionally installed |
+| Manufacturer warranty | 40-year limited parts warranty (10 years within 5 miles of a shoreline) |
+| Our warranty | 3-year installation workmanship warranty |
+
+The mesh is designed to keep leaves, pine needles and most debris out of the gutter while
+rainwater passes through.
 
 ## Does micro-mesh really keep up with our rain?
 
-This is the first question every customer asks, and it's a fair one. The short answer: yes,
-because the mesh has **far more open area than the gutter itself can carry away**. Even when part
-of the surface is covered with debris, the remaining mesh passes more water than the downspouts
-can drain.
-
-The failure mode people worry about — water sheeting *over* the front edge in a hard rain — is a
-reverse-curve problem, not a micro-mesh one. Raptor's front trough is shaped to grab that sheet of
-water and turn it down into the gutter. In our experience on real Snohomish County roofs, through
-real November storms, it stays ahead of the water.
+This is the first question every customer asks, and it's a fair one. Micro-mesh is built to let
+rainwater pass down through the surface into the gutter. Water sheeting *over* the front edge in a
+hard rain is the well-known weakness of reverse-curve systems. No guard is maintenance-free,
+though, so an occasional rinse of built-up debris helps yours keep draining well.
 
 ## How we install it
 
-Raptor is sold as a DIY product, and a handy homeowner can absolutely do it. What a professional
-install buys you is the prep and the finish:
+Every installation includes:
 
-1. **Assess and measure.** We check gutter condition, slope, fascia and downspouts, and flag any
-   rotten or pulled-away sections *before* quoting.
-2. **Clean and re-pitch.** Existing gutters are hand-cleared, flushed, re-sealed at the seams and
-   re-pitched toward the downspouts. Guards on top of a gutter that doesn't drain just hide the
-   problem.
-3. **Install the Raptor guard.** Panels are cut to length, lapped at the seams, trimmed to the
-   roofline and fastened with Raptor's stainless screws — never staples, never adhesive-only.
-4. **Flow test.** We run water across every run and confirm full flow through each downspout
-   before we pack up.
+1. **Full gutter system inspection.** We check the gutters, fascia and downspouts, and flag any
+   damaged sections before work starts. Repairs can be quoted separately.
+2. **Complete gutter cleaning.** Downspouts are cleared and flow-tested.
+3. **Professional installation.** The stainless-steel micro-mesh guards are installed neatly along
+   the roofline.
+4. **Flow test and clean-up.** We check water flow and leave your property clean.
 
-It's a one-visit job on most homes, and it
-[bundles well with a roof soft wash](/services/roof-cleaning/) — you don't want years of loosened
-moss washing onto brand-new guards.
+It [bundles well with a roof soft wash](/services/roof-cleaning/) — you don't want years of
+loosened moss washing onto brand-new guards.
 
 ## What changes after install
 
-You stop [cleaning your gutters](/services/gutter-cleaning/) twice a year. That's the point.
+You [clean your gutters](/services/gutter-cleaning/) far less often. That also matters for your
+downspouts: with gutter guards it is not normal for them to clog, and unclogging a downspout can
+be really expensive.
 
-You're not completely hands-off forever — over several years, fine dust and pollen can build a thin
-film on top of the mesh, and a quick rinse from a ladder or a soft wash clears it. But the annual
-ritual of scooping wet needle sludge out of a trough in the rain is done.
+You're not completely hands-off forever — fine dust, pollen and roof grit can still build up on
+the surface over time, and an occasional rinse or professional check keeps water flowing.
 
 ## Is it right for your house?
 
-Raptor is a strong fit if you have:
+Micro-mesh is a strong fit if you have:
 
-- **Conifers anywhere near the roofline** — the needle problem is exactly what micro-mesh solves
-- **A structurally sound gutter system** we can clean and re-pitch
-- **A shingle, metal or standing-seam roof** — we fasten it appropriately for each
+- **Conifers anywhere near the roofline** — the needle problem is exactly what micro-mesh is for
+- **A compatible, structurally sound gutter system** we can clean first
+- **A roof edge we can work with** — we check how the guard meets your roofline when we measure
 
 It's less of a fit if your gutters are already rusted through or pulling off the fascia — in that
-case we'll quote gutter replacement first and show you photos of why.
+case we'll quote gutter repair or replacement first and show you photos of why.
 
 If you're in [Lake Stevens, Everett, Snohomish, Monroe, Granite Falls](/service-area/) or anywhere
 across Snohomish and North King County and you're tired of the ladder,
 [send us photos of your gutters and roofline](/contact/#quote) — we'll come measure and give you a
-firm per-foot number on Raptor.
+firm written quote.
 
-*Sources: manufacturer specifications from [raptorgutterguard.com](https://raptorgutterguard.com/stainless-steel/);
-independent testing and review by [This Old House](https://www.thisoldhouse.com/gutters/raptor-gutter-guard-review)
-and [RoofCalc.org](https://www.roofcalc.org/raptor-gutter-guard/).*
+*LeafBlaster Pro is a trademark of its respective owner. We are an independent installation
+company. Warranty details: [manufacturer warranty (PDF)](https://leafblasterpro.com/wp-content/uploads/2025/07/LeafBlaster-Pro-40-YEAR-LIMITED-PARTS-WARRANTY-Updated-7.1.2025.pdf)
+and our [workmanship warranty](/warranty/).*

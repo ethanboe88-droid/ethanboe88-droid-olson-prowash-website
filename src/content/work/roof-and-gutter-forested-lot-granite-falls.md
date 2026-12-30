@@ -37,7 +37,7 @@ shaded slopes.
 
 The roof reads one even tone again and the gutters actually drain. Because both jobs happened on
 the same visit, the customer paid a bundled rate instead of two separate trip charges. On a lot
-this wooded, the honest next step is [Raptor gutter guards](/services/gutter-guard-installation/)
+this wooded, the honest next step is [LeafBlaster Pro gutter guards](/services/gutter-guard-installation/)
 so the trough stops filling in the first place.
 
 *[Send photos of your roof and gutters](/contact/#quote) for a combined quote.*

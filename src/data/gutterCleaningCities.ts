@@ -50,7 +50,7 @@ export const GUTTER_CITY_CONTENT: Record<string, GutterCityContent> = {
       "Rural acreage under heavy conifer cover needs two cleanings a year at minimum — spring and fall — and if you're tired of the climb, this is one of the strongest gutter-guard cases in our whole service area.",
     faq: {
       q: 'Is it worth putting guards on a long acreage gutter run?',
-      a: 'For most Arlington properties, yes — the labor of climbing hundreds of feet of ladder twice a year adds up fast. See our Raptor stainless guard breakdown for the real cost comparison.',
+      a: 'For most Arlington properties, yes — the labor of climbing hundreds of feet of ladder twice a year adds up fast. See our gutter guard installation page for what is included.',
     },
   },
   'bothell-wa': {

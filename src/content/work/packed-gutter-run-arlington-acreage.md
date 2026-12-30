@@ -36,7 +36,7 @@ and the crawlspace vents.
 
 The run drains properly again and the overflow at the foundation stopped. With this many trees
 and this much linear footage, the customer added a
-[Raptor gutter guard](/services/gutter-guard-installation/) section on the worst elevation so it
+[gutter guard](/services/gutter-guard-installation/) section on the worst elevation so it
 doesn't pack in again next fall.
 
 *Gutters overflowing? [Send a photo](/contact/#quote) and we'll quote it.*

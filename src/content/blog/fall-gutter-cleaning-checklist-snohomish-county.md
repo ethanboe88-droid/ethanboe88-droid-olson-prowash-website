@@ -70,7 +70,7 @@ that a standard gutter cleaning clears the *inside* — the black staining on th
 handled by our separate [gutter brightening](/services/gutter-brightening/) service (see
 [tiger stripes explained](/blog/tiger-stripes-on-gutters-explained/)). If you're tired of the
 twice-a-year ritual entirely, ask about
-[Raptor gutter guards](/blog/raptor-gutter-guards-pacific-northwest/).
+[LeafBlaster Pro gutter guards](/blog/raptor-gutter-guards-pacific-northwest/).
 
 ## Frequently asked questions
 

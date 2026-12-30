@@ -16,6 +16,10 @@ import Faq from '../../../components/Faq.astro';
 import Icon from '../../../components/Icon.astro';
 import Photo from '../../../components/Photo.astro';
 import ServiceCityLinks from '../../../components/ServiceCityLinks.astro';
+import GuardPhoto from '../../../components/gutter-guard/GuardPhoto.astro';
+import GuardWarranty from '../../../components/gutter-guard/GuardWarranty.astro';
+import GuardFinancing from '../../../components/gutter-guard/GuardFinancing.astro';
+import { productImages, everyJob, reviewStats } from '../../../data/lp/gutterGuard';
 import { SITE } from '../../../data/site';
 import { CITIES, nearestCities, type City } from '../../../data/cities';
 import { SERVICES, type Service } from '../../../data/services';
@@ -81,8 +85,17 @@ const faqs = [
 
 const title = `${s.title} in ${city.name}, ${SITE.address.region}`;
 
+// Gutter guards get extra product sections and photos; nothing else on this template changes.
+const isGuard = s.slug === 'gutter-guard-installation';
+
 // Meta description: unique per page (neighborhood names), kept under 160 chars.
-const descCandidates = [
+// Gutter guards show no price, so their descriptions leave it out.
+const guardDescriptions = [
+  `${s.title} in ${city.name}, WA — serving ${city.neighborhoods[0]}, ${city.neighborhoods[1]} and nearby. Licensed & insured. Free quotes: ${SITE.phone}.`,
+  `${s.title} in ${city.name}, WA — serving ${city.neighborhoods[0]} and nearby. Licensed & insured. Free quotes: ${SITE.phone}.`,
+  `${s.title} in ${city.name}, WA. Licensed & insured. Free quotes: ${SITE.phone}.`,
+];
+const descCandidates = isGuard ? guardDescriptions : [
   `${s.title} in ${city.name}, WA — serving ${city.neighborhoods[0]}, ${city.neighborhoods[1]} and nearby. ${s.price}. Licensed & insured. Free quotes: ${SITE.phone}.`,
   `${s.title} in ${city.name}, WA — serving ${city.neighborhoods[0]} and nearby. ${s.price}. Licensed & insured. Free quotes: ${SITE.phone}.`,
   `${s.title} in ${city.name}, WA. ${s.price}. Licensed & insured. Free quotes: ${SITE.phone}.`,
@@ -144,11 +157,16 @@ const path = `/services/${s.slug}/${city.slug}/`;
           <a href={SITE.phoneHref} class="btn btn-ghost"><Icon name="phone" class="h-4 w-4" /> {SITE.phone}</a>
           <span class="font-display text-xs font-semibold uppercase tracking-eyebrow text-text-mute">{s.price}</span>
         </div>
+        {isGuard && (
+          <p class="mt-5 text-sm text-text-dim">{reviewStats.rating} on Google · {reviewStats.count} reviews · <a href={reviewStats.profileUrl} target="_blank" rel="noopener" class="font-semibold text-jet-hi link-underline">Read them</a></p>
+        )}
       </div>
 
       {hasMedia && (
         <div class="reveal">
-          {s.slug === 'roof-cleaning' ? (
+          {isGuard ? (
+            <GuardPhoto image={productImages.meshCloseup} />
+          ) : s.slug === 'roof-cleaning' ? (
             <BeforeAfter before="/images/roof-before.jpg" after="/images/roof-after.jpg" start={54}
               label="Roof soft wash — before / after"
               beforeAlt="Mossy, streaked roof before soft washing" afterAlt="The same roof after an Olson Pro Wash soft wash" />
@@ -194,6 +212,51 @@ const path = `/services/${s.slug}/${city.slug}/`;
       </p>
     </div>
   </section>
+
+  {isGuard && (
+    <>
+      <!-- What we install -->
+      <section class="section bg-ink-1/50">
+        <div class="container-x grid items-start gap-12 lg:grid-cols-2">
+          <div class="reveal">
+            <SectionHeading eyebrow="What we install" title={`LeafBlaster Pro gutter guards for ${city.name} homes`} class="!max-w-none" />
+            <p class="mt-6 text-lg leading-relaxed text-text-dim">{s.description}</p>
+            <ul class="mt-6 grid gap-3">
+              {s.benefits.map((b) => (
+                <li class="flex items-start gap-3 text-sm text-text"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-jet-hi" />{b}</li>
+              ))}
+            </ul>
+          </div>
+          <GuardPhoto image={productImages.howItWorks} />
+        </div>
+      </section>
+
+      <!-- Included on every job + warranties -->
+      <section class="section">
+        <div class="container-x">
+          <SectionHeading eyebrow={everyJob.eyebrow} title={everyJob.title} />
+          <div class="mt-10 grid items-start gap-5 lg:grid-cols-3">
+            <div class="reveal panel p-6 sm:p-7">
+              <ul class="grid gap-2.5">
+                {everyJob.items.map((item) => (
+                  <li class="flex items-start gap-3 text-sm text-text"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-jet-hi" />{item}</li>
+                ))}
+              </ul>
+              <p class="mt-4 text-sm text-text-mute">{everyJob.note}</p>
+            </div>
+            <GuardPhoto image={productImages.installation} sizes="(min-width: 1024px) 400px, 100vw" />
+            <figure class="reveal bezel overflow-hidden rounded-2xl bg-ink-2">
+              <Photo src="/images/ba-gutter-1.jpg" alt="Before and after gutter cleaning: a gutter packed with leaves, then cleared" width={1400} height={1400} fullWidth={1400} sizes="(min-width: 1024px) 400px, 100vw" class="h-auto w-full" />
+              <figcaption class="border-t border-hairline px-4 py-3 text-xs text-text-mute">A real gutter cleaning we did: packed with leaves before, cleared after.</figcaption>
+            </figure>
+          </div>
+          <GuardWarranty />
+        </div>
+      </section>
+
+      <GuardFinancing />
+    </>
+  )}
 
   <!-- Pricing -->
   <section class="section bg-ink-1/50">

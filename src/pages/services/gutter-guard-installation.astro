@@ -7,6 +7,10 @@ import CtaBanner from '../../components/CtaBanner.astro';
 import JetDivider from '../../components/JetDivider.astro';
 import Icon from '../../components/Icon.astro';
 import Photo from '../../components/Photo.astro';
+import GuardPhoto from '../../components/gutter-guard/GuardPhoto.astro';
+import GuardWarranty from '../../components/gutter-guard/GuardWarranty.astro';
+import GuardFinancing from '../../components/gutter-guard/GuardFinancing.astro';
+import { product, productImages, everyJob, reviewStats } from '../../data/lp/gutterGuard';
 import { SITE } from '../../data/site';
 import { CITIES } from '../../data/cities';
 import { getService } from '../../data/services';
@@ -23,83 +27,75 @@ const problems = [
   { icon: 'leaf', t: 'Conifer country', d: 'Fir and cedar needles are fine enough to slip through screens and pack a trough solid — twice a year, every year.' },
   { icon: 'drop', t: 'Overflow damage', d: 'A clogged gutter dumps water down the fascia and against the foundation. Rot, mold and settling follow.' },
   { icon: 'roof', t: 'Moss & grit', d: 'Roof grit and moss debris wash straight into open gutters and cement into a sludge that screens can’t stop.' },
-  { icon: 'clock', t: 'Ladder season', d: 'Nobody wants to be on a wet ladder in November. Guards end the cleaning cycle for good.' },
+  { icon: 'clock', t: 'Ladder season', d: 'Nobody wants to be on a wet ladder in November. Guards mean far fewer trips up that ladder.' },
 ];
 
 const system = [
-  { t: 'Type 304 stainless micro-mesh', d: 'Raptor uses a corrosion-proof Type 304 stainless steel mesh with roughly 900 openings per square inch — fine enough to stop fir needles, seed pods, shingle grit and pollen, open enough to pass every drop of rain.' },
-  { t: 'Patented V-bend on an aluminum frame', d: 'A raised V-bend runs the length of every panel. It stiffens the mesh so it carries snow load without sagging, and it keeps leaves and debris from lying flat and sticking.' },
-  { t: 'Trough front lip, fitted to your roofline', d: 'Raptor\'s patented front trough pulls water off the mesh and into the gutter instead of letting it sheet over the edge. Panels are trimmed to the roofline and fastened with Raptor\'s stainless self-tapping screws.' },
+  { t: 'Stainless-steel micro-mesh', d: 'LeafBlaster Pro by Gutterglove is a 30 mesh stainless-steel filter in a 5-inch, mill finish guard. It is designed to keep leaves, pine needles and most debris out of the gutter.' },
+  { t: 'Rain in, debris out', d: 'Rainwater passes through the mesh into the gutter while leaves stay on top. It is a premium upgrade over open gutters and basic screens.' },
+  { t: 'Professionally installed', d: 'We clean your gutters and clear the downspouts, install the guards neatly along the roofline, then check water flow and clean up.' },
 ];
 
-const raptorSpecs = [
-  { k: 'Mesh material', v: 'Type 304 stainless steel' },
-  { k: 'Mesh density', v: '~900 openings per square inch' },
-  { k: 'Frame', v: 'Aluminum, patented V-bend' },
-  { k: 'Fasteners', v: 'Stainless self-tapping screws (no staples or adhesive)' },
-  { k: 'Fits', v: 'Most existing 5", 6" and 7" gutters' },
-  { k: 'Warranty', v: '25-year Raptor manufacturer warranty' },
-  { k: 'Materials', v: '100% recyclable — no plastic or PVC' },
+const specs = [
+  ...product.specs.map((s) => ({ k: s.label, v: s.value })),
+  { k: 'Fits', v: 'Compatible existing gutter systems' },
+  { k: 'Parts warranty', v: '40-year limited (10 years within 5 miles of a shoreline)' },
+  { k: 'Workmanship warranty', v: '3 years, from Olson' },
 ];
 
 const steps = [
-  { n: '01', t: 'Assess & measure', d: 'We check gutter condition, pitch, fascia and downspouts, and measure every run. Rotten sections are flagged before we quote.' },
-  { n: '02', t: 'Clean & re-pitch', d: 'Existing gutters are hand-cleared, flushed, re-sealed at the seams and re-pitched to the downspouts so they actually drain.' },
-  { n: '03', t: 'Install the Raptor guard', d: 'Panels are cut to length, lapped at the seams and fastened with Raptor\'s stainless self-tapping screws, trimmed into the roofline — no staples, no adhesive-only installs.' },
-  { n: '04', t: 'Flow test & clean-up', d: 'We run water across every section, confirm full flow through the downspouts, and haul away every scrap.' },
+  { n: '01', t: 'Inspect & measure', d: 'We inspect the whole gutter system, check the fascia and downspouts, and measure every run. Any needed repairs are quoted separately.' },
+  { n: '02', t: 'Clean & clear downspouts', d: 'Every gutter is fully cleaned out, and every downspout is cleared and flow-tested.' },
+  { n: '03', t: 'Install LeafBlaster Pro', d: 'The stainless-steel micro-mesh guards are professionally installed on your gutters, neatly along the roofline.' },
+  { n: '04', t: 'Flow test & clean-up', d: 'We check water flow, walk the job with you, and haul away every scrap.' },
 ];
 
 const compare = [
-  ['Fine fir needles & grit', 'Passes straight through', 'Mostly blocked', 'Blocked — ~900 openings/in²'],
-  ['Heavy PNW rain (flow rate)', 'Full — until it clogs', 'Reduced by foam', 'Full — trough pulls water in'],
-  ['Snow / ice load', 'N/A', 'Can crush', 'V-bend holds shape'],
-  ['Corrosion over 10+ yrs', 'N/A', 'Rusts, discolors', '304 stainless — rustproof'],
-  ['Re-cleaning needed', 'Twice a year', 'Yearly', 'Rare rinse only'],
-  ['Warranty', 'None', 'Varies', '25-year manufacturer'],
+  ['Fine fir needles & grit', 'Passes straight through', 'Mostly blocked', 'Designed to keep them out (30 mesh)'],
+  ['Heavy PNW rain', 'Full — until it clogs', 'Reduced by foam', 'Passes through the mesh'],
+  ['Material', 'N/A', 'Foam or plastic can break down', 'Stainless-steel mesh'],
+  ['Downspout clogs', 'Common', 'Still happen', 'Not normal'],
+  ['Re-cleaning needed', 'Twice a year', 'Yearly', 'Far less often'],
+  ['Warranty', 'None', 'Varies', '40-year parts (10 near shorelines)'],
 ];
 
 const faqs = [
   {
     q: 'Which gutter guard do you install?',
-    a: 'Raptor contractor-grade stainless steel micro-mesh — a Type 304 stainless mesh with roughly 900 openings per square inch, set on an aluminum frame with a patented V-bend and front trough. It is the format that actually holds up to fir needles and roof grit in the Pacific Northwest.',
+    a: 'LeafBlaster Pro stainless-steel micro-mesh gutter protection by Gutterglove: 5-inch, mill finish, 30 mesh, professionally installed. It is a premium upgrade over open gutters and basic screens for fir needles and roof grit in the Pacific Northwest.',
   },
   {
     q: 'Do I still need to have my gutters cleaned after guards are installed?',
-    a: 'Almost never. Fine dust and pollen can build a thin film on top of the mesh over several years — a quick rinse from a ladder or a <a href="/services/gutter-cleaning/">soft wash</a> clears it. You will not be scooping needles out again.',
+    a: 'Far less often. No gutter guard is maintenance-free: fine dust, pollen and roof grit can still build up on the surface over time, and an occasional rinse or professional <a href="/services/gutter-cleaning/">check and clean</a> keeps water flowing. With guards it is not normal for downspouts to clog, and unclogging one can be really expensive.',
   },
   {
-    q: 'Will Raptor micro-mesh keep up with a Pacific Northwest downpour?',
-    a: 'Yes. The mesh has far more open area than the gutter can carry, and Raptor\'s patented trough pulls water off the surface and into the gutter rather than letting it skate over the front. Reverse-curve and foam systems are the ones that struggle with our rain — micro-mesh does not.',
+    q: 'Will LeafBlaster Pro micro-mesh keep up with a Pacific Northwest downpour?',
+    a: 'Micro-mesh is built to let rainwater pass through into the gutter while debris stays on top, and we check water flow before we leave. Reverse-curve and foam systems are the ones that struggle with our rain.',
   },
   {
     q: 'Is it really stainless steel? Will it rust near saltwater?',
-    a: 'The mesh is Type 304 stainless steel, which is highly corrosion resistant, and the screws are stainless too. Type 304 handles Puget Sound marine air well. Very close to open saltwater the manufacturer adjusts the warranty term — we will confirm the exact coverage for your address before you book.',
+    a: 'The mesh is stainless steel. Near water the manufacturer parts warranty is shorter: 10 years within 5 miles of a shoreline, lakes included, instead of 40. We will confirm what applies to your address before you book.',
   },
   {
     q: 'Does it work with a moss-prone roof or a metal roof?',
-    a: 'Yes on both. On shingle roofs we recommend pairing it with a <a href="/services/roof-cleaning/">roof soft wash</a> so you are not sending years of moss debris onto fresh guards. On metal and standing-seam roofs we fasten Raptor appropriately to the gutter and fascia without penetrating the roofing.',
+    a: 'Yes on both. On shingle roofs we recommend pairing it with a <a href="/services/roof-cleaning/">roof soft wash</a> so you are not sending years of moss debris onto fresh guards. On metal and standing-seam roofs we confirm how the guard meets your roofline when we measure.',
   },
   {
     q: 'What is the warranty?',
-    a: 'Raptor backs the guard with a 25-year manufacturer warranty, and Olson Pro Wash backs the installation workmanship. If water gets past a section we installed, we come back and fix it.',
+    a: 'Two. Our 3-year installation workmanship warranty covers the installation. Gutterglove’s 40-year limited manufacturer parts warranty covers the parts against manufacturing defects (not labor or shipping) and is reduced to 10 years within 5 miles of a shoreline. Exclusions apply. See our <a href="/warranty/">workmanship warranty</a>.',
   },
   {
     q: 'Can you use my existing gutters, or do I need new ones?',
-    a: 'If your gutters are structurally sound we clean, re-seal and re-pitch them and fit Raptor to what you have — it is sized for standard 5", 6" and 7" gutters. If sections are rusted through or pulling off the fascia we will show you photos and quote replacement separately, no surprises.',
+    a: 'In most cases we can install on compatible existing gutter systems; we clean them first and confirm fit when we measure. If sections are rusted through or pulling off the fascia we will show you photos and quote repair or replacement separately, no surprises.',
   },
 ];
 
-const priceRanges = [
-  { t: 'Single-story home', d: '120–180 linear ft', p: '$960 – $1,650' },
-  { t: 'Two-story home', d: '180–260 linear ft', p: '$1,650 – $2,400' },
-  { t: 'Add-on to a wash', d: 'Bundled with roof / house wash', p: 'Discounted rate' },
-];
 ---
 <BaseLayout
-  title="Raptor Gutter Guard Installation in Lake Stevens, WA — Stainless Micro-Mesh"
-  description="Olson Pro Wash installs Raptor Type 304 stainless steel micro-mesh gutter guards across Snohomish & King County. Gutters cleaned and re-pitched first. 25-year warranty. From $8/ft."
+  title="LeafBlaster Pro Gutter Guard Installation in Lake Stevens, WA — Stainless Micro-Mesh"
+  description="Olson Pro Wash installs LeafBlaster Pro stainless steel micro-mesh gutter guards across Snohomish & King County. Gutters cleaned first. Free written quote."
   canonical="/services/gutter-guard-installation"
-  keywords="Raptor gutter guard installation Lake Stevens WA, stainless steel micro-mesh gutter guards, Raptor gutter guard installer Snohomish County, stop cleaning gutters, fir needle gutter guard, 304 stainless gutter guard"
+  keywords="LeafBlaster Pro gutter guard installation Lake Stevens WA, stainless steel micro-mesh gutter guards, gutter guard installer Snohomish County, stop cleaning gutters, fir needle gutter guard, stainless steel gutter guard"
   jsonLd={[
     breadcrumbLd([
       { name: 'Home', path: '/' },
@@ -107,16 +103,16 @@ const priceRanges = [
       { name: 'Gutter Guard Installation', path: '/services/gutter-guard-installation/' },
     ]),
     webPageLd({
-      name: 'Raptor Gutter Guard Installation in Lake Stevens, WA',
-      description: 'Professional installation of Raptor Type 304 stainless steel micro-mesh gutter guards across Snohomish & King County.',
+      name: 'LeafBlaster Pro Gutter Guard Installation in Lake Stevens, WA',
+      description: 'Professional installation of LeafBlaster Pro stainless steel micro-mesh gutter guards across Snohomish & King County.',
       path: '/services/gutter-guard-installation/',
       image: '/images/p-gutterguard.jpg',
       speakableSelectors: ['h1', 'section:nth-of-type(1) p'],
     }),
     serviceLd(svc),
     howToLd({
-      name: 'How Olson Pro Wash installs Raptor gutter guards',
-      description: 'Assess, clean and re-pitch the gutters, install the Raptor stainless micro-mesh guard, then flow-test — in one visit.',
+      name: 'How Olson Pro Wash installs LeafBlaster Pro gutter guards',
+      description: 'Inspect, clean the gutters and downspouts, install the LeafBlaster Pro stainless micro-mesh guard, then flow-test — in one visit.',
       path: '/services/gutter-guard-installation/',
       steps: steps.map((s) => ({ name: s.t, text: s.d })),
     }),
@@ -125,7 +121,7 @@ const priceRanges = [
 >
   <PageHero
     eyebrow="Service · Gutter protection"
-    title="Raptor gutter guards, <span class='text-jet-grad'>installed right</span>"
+    title="LeafBlaster Pro gutter guards, <span class='text-jet-grad'>installed right</span>"
     intro={svc.short}
     crumbs={[{ label: 'Services', href: '/services/' }, { label: 'Gutter Guard Installation' }]}
   />
@@ -140,12 +136,9 @@ const priceRanges = [
           <a href="/contact/#quote" data-magnetic class="btn btn-primary">Get a Free Quote <Icon name="arrow" class="h-4 w-4" /></a>
           <span class="font-display text-xs font-semibold uppercase tracking-eyebrow text-text-mute">{svc.price}</span>
         </div>
+        <p class="mt-5 text-sm text-text-dim">{reviewStats.rating} on Google · {reviewStats.count} reviews · <a href={reviewStats.profileUrl} target="_blank" rel="noopener" class="font-semibold text-jet-hi link-underline">Read them</a></p>
       </div>
-      <figure class="reveal bezel overflow-hidden rounded-2xl bg-ink-2">
-        <Photo src="/images/p-gutterguard.jpg" alt="Ethan Olson fitting a Raptor stainless steel micro-mesh gutter guard on a shingle roof"
-               width={1500} height={1000} sizes="(min-width: 1024px) 560px, 100vw" class="aspect-[3/2] w-full object-cover" />
-        <figcaption class="border-t border-hairline px-4 py-3 text-xs text-text-mute">Raptor stainless micro-mesh, fitted to the roofline · Snohomish County</figcaption>
-      </figure>
+      <GuardPhoto image={productImages.meshCloseup} />
     </div>
   </section>
 
@@ -164,13 +157,17 @@ const priceRanges = [
           </div>
         ))}
       </div>
+      <figure class="reveal bezel mx-auto mt-10 max-w-xl overflow-hidden rounded-2xl bg-ink-2">
+        <Photo src="/images/ba-gutter-1.jpg" alt="Before and after gutter cleaning: a gutter packed with leaves, then cleared" width={1400} height={1400} fullWidth={1400} sizes="(min-width: 640px) 576px, 100vw" class="h-auto w-full" />
+        <figcaption class="border-t border-hairline px-4 py-3 text-xs text-text-mute">A real gutter cleaning we did: packed with leaves before, cleared after. Guards are designed to stop that buildup.</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- The system -->
   <section class="section">
     <div class="container-x">
-      <SectionHeading eyebrow="What we install" title="Raptor: not a screen, a <span class='text-jet-grad'>filter</span>." intro="Foam inserts break down and reverse-curve systems overshoot in heavy rain. We install Raptor contractor-grade stainless steel micro-mesh — the format that actually holds up in fir country." />
+      <SectionHeading eyebrow="What we install" title="LeafBlaster Pro: not a screen, a <span class='text-jet-grad'>filter</span>." intro="Foam inserts break down and reverse-curve systems overshoot in heavy rain. We install LeafBlaster Pro stainless steel micro-mesh by Gutterglove — the format made for fir country." />
       <div class="mt-12 grid gap-5 md:grid-cols-3">
         {system.map((s, i) => (
           <div class="reveal panel p-6 sm:p-7" style={`--reveal-delay:${i * 70}ms`}>
@@ -181,23 +178,21 @@ const priceRanges = [
         ))}
       </div>
 
-      <div class="reveal panel mt-8 p-6 sm:p-8">
-        <div class="flex flex-wrap items-baseline justify-between gap-3">
-          <h3 class="font-display text-lg font-bold text-text">Raptor stainless micro-mesh — the spec</h3>
-          <span class="font-display text-xs font-semibold uppercase tracking-eyebrow text-text-mute">Contractor grade</span>
+      <div class="mt-8 grid items-start gap-5 lg:grid-cols-2">
+        <div class="reveal panel p-6 sm:p-8">
+          <span class="inline-block rounded-xl bg-white px-4 py-3"><img src={productImages.logo.src} width={productImages.logo.width} height={productImages.logo.height} loading="lazy" decoding="async" alt="LeafBlaster Pro logo" class="h-12 w-auto" /></span>
+          <h3 class="mt-5 font-display text-lg font-bold text-text">LeafBlaster Pro stainless micro-mesh — the spec</h3>
+          <dl class="mt-5 grid gap-3">
+            {specs.map((s) => (
+              <div class="flex items-baseline justify-between gap-4 border-b border-hairline pb-2.5">
+                <dt class="text-sm text-text-mute">{s.k}</dt>
+                <dd class="text-right font-display text-sm font-semibold text-text">{s.v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-5 text-xs text-text-mute">LeafBlaster Pro and its logo are trademarks of their respective owner. We are an independent installation company.</p>
         </div>
-        <dl class="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-          {raptorSpecs.map((s) => (
-            <div class="flex items-baseline justify-between gap-4 border-b border-hairline pb-2.5">
-              <dt class="text-sm text-text-mute">{s.k}</dt>
-              <dd class="text-right font-display text-sm font-semibold text-text">{s.v}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="mt-5 text-xs text-text-mute">
-          Raptor is contractor-grade micro-mesh sold for professional and DIY install. We fit and finish it to a
-          Northwest roofline — cleaned, sealed and re-pitched gutters first, then panels lapped and screwed, never stapled.
-        </p>
+        <GuardPhoto image={productImages.howItWorks} />
       </div>
     </div>
   </section>
@@ -205,7 +200,7 @@ const priceRanges = [
   <!-- Comparison -->
   <section class="section bg-ink-1/50">
     <div class="container-x">
-      <SectionHeading eyebrow="How it compares" title="Open gutter vs. screen/foam vs. Raptor micro-mesh" />
+      <SectionHeading eyebrow="How it compares" title="Open gutter vs. screen/foam vs. LeafBlaster Pro micro-mesh" />
       <div class="reveal mt-10 overflow-x-auto rounded-2xl border border-hairline">
         <table class="w-full min-w-[640px] text-sm">
           <thead>
@@ -213,7 +208,7 @@ const priceRanges = [
               <th class="p-4 font-semibold"> </th>
               <th class="p-4 font-semibold">Open gutter</th>
               <th class="p-4 font-semibold">Screen / foam</th>
-              <th class="p-4 font-semibold text-jet-hi">Raptor micro-mesh</th>
+              <th class="p-4 font-semibold text-jet-hi">LeafBlaster Pro micro-mesh</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-hairline">
@@ -244,6 +239,13 @@ const priceRanges = [
           </div>
         ))}
       </div>
+      <div class="mt-8 grid items-start gap-5 md:grid-cols-2">
+        <GuardPhoto image={productImages.installation} />
+        <figure class="reveal bezel overflow-hidden rounded-2xl bg-ink-2">
+          <Photo src="/images/p-gutterguard.jpg" alt="Ethan Olson fitting a gutter guard on a shingle roof" width={1500} height={1000} sizes="(min-width: 768px) 560px, 100vw" class="aspect-[3/2] w-full object-cover" />
+          <figcaption class="border-t border-hairline px-4 py-3 text-xs text-text-mute">Gutter guard installation · Snohomish County</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -261,20 +263,28 @@ const priceRanges = [
         </ul>
       </div>
       <div class="reveal panel p-6 sm:p-7">
-        <span class="eyebrow">Ballpark pricing</span>
-        <p class="mt-3 text-sm text-text-dim">Priced by the linear foot ({svc.price}), quoted firm after a measure. Typical ranges:</p>
-        <ul class="mt-4 divide-y divide-hairline">
-          {priceRanges.map((r) => (
-            <li class="flex items-center justify-between gap-4 py-3">
-              <span><span class="block font-display text-sm font-semibold text-text">{r.t}</span><span class="text-xs text-text-mute">{r.d}</span></span>
-              <span class="shrink-0 font-display text-sm font-bold tabular-nums text-jet-hi">{r.p}</span>
-            </li>
+        <span class="eyebrow">{everyJob.eyebrow}</span>
+        <h3 class="mt-3 font-display text-lg font-bold text-text">{everyJob.title}</h3>
+        <ul class="mt-4 grid gap-2.5">
+          {everyJob.items.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-text"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-jet-hi" />{item}</li>
           ))}
         </ul>
+        <p class="mt-4 text-sm text-text-mute">{everyJob.note} Every home is different, so we measure and give you a firm written quote. The estimate is free and there is no obligation.</p>
         <a href="/contact/#quote" class="btn btn-primary mt-5 w-full text-sm">Get my exact number <Icon name="arrow" class="h-4 w-4" /></a>
       </div>
     </div>
   </section>
+
+  <!-- Warranties -->
+  <section class="section">
+    <div class="container-x">
+      <SectionHeading eyebrow="Warranty" title="Two warranties on every install" />
+      <GuardWarranty />
+    </div>
+  </section>
+
+  <GuardFinancing />
 
   <!-- FAQ -->
   <section class="section">
@@ -283,7 +293,7 @@ const priceRanges = [
         <SectionHeading eyebrow="Gutter guard FAQ" title="Before you book" />
         <div class="mt-6 flex flex-col gap-2.5 text-sm">
           <a href="/faq/gutter-guards/" class="inline-flex items-center gap-1.5 font-semibold text-jet-hi link-underline">Full gutter guard FAQ <Icon name="arrow" class="h-4 w-4" /></a>
-          <a href="/blog/raptor-gutter-guards-pacific-northwest/" class="inline-flex items-center gap-1.5 font-semibold text-jet-hi link-underline">Why we chose Raptor for the PNW <Icon name="arrow" class="h-4 w-4" /></a>
+          <a href="/blog/raptor-gutter-guards-pacific-northwest/" class="inline-flex items-center gap-1.5 font-semibold text-jet-hi link-underline">Why we chose LeafBlaster Pro for the PNW <Icon name="arrow" class="h-4 w-4" /></a>
         </div>
       </div>
       <Faq items={faqs} />
@@ -324,5 +334,5 @@ const priceRanges = [
     </div>
   </section>
 
-  <CtaBanner heading="Done cleaning gutters twice a year?" sub="Free measure and a firm per-foot quote on Raptor. Bundles with a roof or house wash for a lower rate." />
+  <CtaBanner heading="Done cleaning gutters twice a year?" sub="Free measure and a firm written quote on LeafBlaster Pro. Bundles with a roof or house wash for a lower rate." />
 </BaseLayout>
