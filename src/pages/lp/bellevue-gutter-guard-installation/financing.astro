@@ -6,13 +6,13 @@ import { financing, productImages } from '../../../data/lp/gutterGuard';
 import { lifestyle, wisetackLink } from '../../../data/lp/sitelinks';
 
 // Until a Wisetack link is set in data/lp/sitelinks.ts, this page is information
-// only and says financing is not available yet.
+// only and asks visitors to call or send the form to get started.
 const live = Boolean(wisetackLink);
 ---
 <Shell pageKey="financing" closing="Start with your free estimate" closingText="Once you have your written quote, you’ll know exactly what you would be financing.">
   <Fragment slot="hero">
     <h1 id="lp-h1" class="lp-h1">Gutter Guard Financing in Bellevue, WA</h1>
-    <p class="lp-sub">{live ? 'We offer financing through Wisetack, so you can pay over time rather than all at once.*' : 'Financing through Wisetack is not available yet. Here is how it will work. Free estimates are available now.*'}</p>
+    <p class="lp-sub">{live ? 'We offer financing through Wisetack, so you can pay over time rather than all at once.*' : 'We use Wisetack for financing. Give us a call or send the form to get started.*'}</p>
     <ul class="lp-chips">
       <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> {live ? 'Apply online through a Wisetack link' : 'Applications will be online through a Wisetack link'}</li>
       <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> {live ? 'See monthly payment and total cost before you choose' : 'Wisetack shows monthly payment and total cost before you choose'}</li>
@@ -31,9 +31,9 @@ const live = Boolean(wisetackLink);
   <section class="lp-section" aria-labelledby="h-how">
     <div class="lp-wrap lp-two">
       <div>
-        <span class="lp-eyebrow">{live ? 'How to apply' : 'How it will work'}</span>
+        <span class="lp-eyebrow">{live ? 'How to apply' : 'How it works'}</span>
         <h2 id="h-how" class="lp-h2">{live ? 'From estimate to easy payments' : 'Paying over time through Wisetack'}</h2>
-        {!live && <p class="lps-note">Wisetack financing is not active yet, so you can’t apply today. Call us to ask about timing.</p>}
+        {!live && <p class="lps-note">To get started with financing, give us a call or submit the form on this page.</p>}
         <div class="lps-numbers">
           <div><h3>Get your written estimate</h3><p>We measure your home and quote the installation.</p></div>
           <div><h3>Open your Wisetack link</h3><p>Enter some basic information. You’ll need a mobile phone number, because Wisetack texts you a verification code.</p></div>
@@ -53,7 +53,7 @@ const live = Boolean(wisetackLink);
       <div class="lp-faq">
         <details><summary>Is approval guaranteed?</summary><p class="lp-answer">No. All financing is subject to credit approval, and your terms may vary.</p></details>
         <details><summary>Who provides the financing?</summary><p class="lp-answer">Payment options through Wisetack are provided by Wisetack’s lending partners, not by Olson Landscaping &amp; Pro Wash LLC.</p></details>
-        {!live && <details><summary>Can I apply today?</summary><p class="lp-answer">Not yet. Wisetack financing is not active for our customers yet. You can still request your free estimate now.</p></details>}
+        {!live && <details><summary>How do I apply?</summary><p class="lp-answer">Give us a call or submit the form on this page, and we’ll take it from there.</p></details>}
         <details><summary>Do I have to finance?</summary><p class="lp-answer">No. Financing is an option. Your free estimate carries no obligation either way.</p></details>
         <details><summary>Where can I read Wisetack’s terms?</summary><p class="lp-answer">See <a href={financing.termsUrl} target="_blank" rel="noopener">{financing.termsLabel}</a>.</p></details>
       </div>
