@@ -1,0 +1,73 @@
+---
+import Shell from '../../../components/lp-sitelink/Shell.astro';
+import Pic from '../../../components/lp-sitelink/Pic.astro';
+import LpIcon from '../../../components/lp/LpIcon.astro';
+import { promo, everyJob, productImages } from '../../../data/lp/gutterGuard';
+import { lifestyle } from '../../../data/lp/sitelinks';
+
+// Same fixed deadline as the main landing page; no separate countdown here.
+const promoOn = promo.enabled && Date.now() < Date.parse(promo.ends);
+---
+<Shell pageKey="special-offer" closing="Ready to protect your gutters?" closingText="Request your free Bellevue estimate. We’ll measure your home and quote it in writing.">
+  <Fragment slot="hero">
+    {promoOn && (
+      <div class="lp-promo-only">
+        <h1 id="lp-h1" class="lp-h1">{promo.name}: Gutter Guards in Bellevue</h1>
+        <div class="lps-offer">
+          <strong>{promo.deal}</strong>
+          <b>{promo.what}<br />{promo.plus}</b>
+          <span>Request your estimate by {promo.endsShort}</span>
+        </div>
+        <p class="lps-terms">{promo.terms}</p>
+      </div>
+    )}
+    <div class={promoOn ? 'lps-ended' : undefined}>
+      {promoOn ? <h2 class="lp-h2">This offer has ended</h2> : <h1 id="lp-h1" class="lp-h1">This offer has ended</h1>}
+      <p class="lp-sub">You can still request a free gutter guard estimate in Bellevue. Send the form and we’ll measure your home and quote it in writing.</p>
+    </div>
+    <Pic image={lifestyle} class="lps-hero-photo lps-desk" eager />
+  </Fragment>
+
+  {promoOn && (
+    <section class="lp-section lp-promo-only" aria-labelledby="h-claim">
+      <div class="lp-wrap lp-two">
+        <div>
+          <span class="lp-eyebrow">How to claim it</span>
+          <h2 id="h-claim" class="lp-h2">Three steps to your 10% off</h2>
+          <div class="lps-numbers">
+            <div><h3>Request your estimate by {promo.endsShort}</h3><p>Send the form on this page or call. The request date is what qualifies you.</p></div>
+            <div><h3>We measure and quote</h3><p>You get a clear written quote with the 10% off on qualifying gutter guard installation.</p></div>
+            <div><h3>Schedule your installation</h3><p>Installation may be scheduled after {promo.endsShort}.</p></div>
+          </div>
+        </div>
+        <Pic image={productImages.meshCloseup} />
+      </div>
+    </section>
+  )}
+
+  <section class="lp-section lp-section--soft" aria-labelledby="h-inc">
+    <div class="lp-wrap lp-job">
+      <span class="lp-eyebrow">{everyJob.eyebrow}</span>
+      <h2 id="h-inc" class="lp-h2">Your full gutter cleaning comes with the install</h2>
+      <ul class="lp-joblist">
+        {everyJob.items.map((item) => <li><LpIcon name="check" class="lp-ic" /> {item}</li>)}
+      </ul>
+      <p class="lp-jobnote">{everyJob.note}</p>
+    </div>
+  </section>
+
+  {promoOn && (
+    <section class="lp-section lp-promo-only" aria-labelledby="h-q">
+      <div class="lp-wrap">
+        <span class="lp-eyebrow">Offer details</span>
+        <h2 id="h-q" class="lp-h2">Questions about the offer</h2>
+        <div class="lp-faq">
+          <details><summary>What does the 10% apply to?</summary><p class="lp-answer">Qualifying gutter guard installations only. It does not apply to gutter repairs or other services.</p></details>
+          <details><summary>Do I have to be installed by {promo.endsShort}?</summary><p class="lp-answer">No. Request your estimate by 11:59 PM Pacific on January 15, 2027 to qualify. Installation may be scheduled after that date.</p></details>
+          <details><summary>Is the gutter cleaning extra?</summary><p class="lp-answer">No. A full gutter cleaning is included with gutter guard installation.</p></details>
+          <details><summary>What product is installed?</summary><p class="lp-answer">LeafBlaster Pro stainless-steel micro-mesh by Gutterglove, professionally installed.</p></details>
+        </div>
+      </div>
+    </section>
+  )}
+</Shell>

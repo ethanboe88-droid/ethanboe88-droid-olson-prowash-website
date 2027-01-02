@@ -1,0 +1,19 @@
+---
+// Responsive product photo in the landing-page frame.
+interface Props {
+  image: { base: string; widths: number[]; width: number; height: number; alt: string; caption: string };
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { image, sizes = '(min-width: 960px) 560px, 100vw', eager = false, class: extra } = Astro.props;
+const set = (ext: string) => image.widths.map((w) => `${image.base}-${w}.${ext} ${w}w`).join(', ');
+---
+<figure class:list={['lp-photo', extra]}>
+  <picture>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+    <img src={`${image.base}-${image.widths[0]}.webp`} srcset={set('webp')} sizes={sizes}
+      width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" alt={image.alt} />
+  </picture>
+  <figcaption>{image.caption}</figcaption>
+</figure>

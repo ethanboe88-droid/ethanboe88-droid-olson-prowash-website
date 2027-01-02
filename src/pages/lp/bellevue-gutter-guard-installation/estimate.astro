@@ -1,0 +1,73 @@
+---
+import Shell from '../../../components/lp-sitelink/Shell.astro';
+import Pic from '../../../components/lp-sitelink/Pic.astro';
+import LpIcon from '../../../components/lp/LpIcon.astro';
+import { reviewStats, everyJob, productImages } from '../../../data/lp/gutterGuard';
+import { lifestyle } from '../../../data/lp/sitelinks';
+---
+<Shell pageKey="estimate" closing="Ready for your free estimate?" closingText="Send the form or call. We’ll measure your home and give you a written quote, with no obligation.">
+  <Fragment slot="hero">
+    <h1 id="lp-h1" class="lp-h1">Free Gutter Guard Estimate in Bellevue, WA</h1>
+    <p class="lp-sub">Three quick details. We measure, look over your gutters and quote it in writing. No obligation.</p>
+    <ul class="lp-chips lps-desk">
+      <li class="lp-chip"><LpIcon name="check" class="lp-ic" /> Free, no-obligation estimate</li>
+      <li class="lp-chip"><LpIcon name="shield" class="lp-ic" /> Licensed, bonded &amp; insured · locally owned</li>
+      <li class="lp-chip"><LpIcon name="star" class="lp-ic" /> <span>{reviewStats.rating} on Google · {reviewStats.count} reviews</span></li>
+    </ul>
+    <Pic image={lifestyle} class="lps-hero-photo lps-desk" eager />
+  </Fragment>
+
+  <section class="lp-section lp-section--dark" aria-labelledby="h-steps">
+    <div class="lp-wrap">
+      <span class="lp-eyebrow">The estimate process</span>
+      <h2 id="h-steps" class="lp-h2">What happens after you send the form</h2>
+      <ol class="lp-steps" style="list-style:none;margin:24px 0 0;padding:0">
+        <li class="lp-step"><h3>We reach out</h3><p>We get in touch about your home and find a time to measure it.</p></li>
+        <li class="lp-step"><h3>We measure and inspect</h3><p>We measure your gutters and look over their condition and the downspouts.</p></li>
+        <li class="lp-step"><h3>You get a written quote</h3><p>A clear price for your home, so you know the cost before anything is scheduled.</p></li>
+        <li class="lp-step"><h3>You decide</h3><p>No pressure. If you go ahead, we schedule the installation.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-section" aria-labelledby="h-look">
+    <div class="lp-wrap lp-two">
+      <div>
+        <span class="lp-eyebrow">What shapes your quote</span>
+        <h2 id="h-look" class="lp-h2">We price your home, not an average one</h2>
+        <ul class="lp-problems">
+          <li><LpIcon name="ruler" class="lp-ic" /> How many linear feet of gutter you have</li>
+          <li><LpIcon name="house" class="lp-ic" /> One story or two, and how we reach the gutters</li>
+          <li><LpIcon name="wrench" class="lp-ic" /> The condition and slope of your existing gutters</li>
+          <li><LpIcon name="leaf" class="lp-ic" /> Trees and roofline debris near the house</li>
+          <li><LpIcon name="flow" class="lp-ic" /> Whether the downspouts are draining properly</li>
+        </ul>
+        <p class="lp-callout">{everyJob.note} If a section is damaged, we’ll show you before any work starts.</p>
+      </div>
+      <Pic image={productImages.meshCloseup} />
+    </div>
+  </section>
+
+  <section class="lp-section lp-section--soft" aria-labelledby="h-inc">
+    <div class="lp-wrap lp-job">
+      <span class="lp-eyebrow">{everyJob.eyebrow}</span>
+      <h2 id="h-inc" class="lp-h2">What your quote covers</h2>
+      <ul class="lp-joblist">
+        {everyJob.items.map((item) => <li><LpIcon name="check" class="lp-ic" /> {item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="lp-section" aria-labelledby="h-q">
+    <div class="lp-wrap">
+      <span class="lp-eyebrow">Before you request</span>
+      <h2 id="h-q" class="lp-h2">Estimate questions</h2>
+      <div class="lp-faq">
+        <details><summary>Is the estimate really free?</summary><p class="lp-answer">Yes. The estimate is free and there is no obligation to book.</p></details>
+        <details><summary>What do you need from me?</summary><p class="lp-answer">Your name, phone number, and property address or ZIP code. Anything else you want us to know is optional.</p></details>
+        <details><summary>Do you work on two-story homes?</summary><p class="lp-answer">Yes. One-story and two-story homes are both part of our regular work, including homes with tall evergreens close to the roofline.</p></details>
+        <details><summary>Which gutter guard will I be quoted?</summary><p class="lp-answer">LeafBlaster Pro stainless-steel micro-mesh by Gutterglove: 5-inch, mill finish, 30 mesh, professionally installed.</p></details>
+      </div>
+    </div>
+  </section>
+</Shell>

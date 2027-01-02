@@ -1,0 +1,73 @@
+---
+import Shell from '../../../components/lp-sitelink/Shell.astro';
+import Pic from '../../../components/lp-sitelink/Pic.astro';
+import { warranties, product } from '../../../data/lp/gutterGuard';
+import { manufacturerPoints, terms } from '../../../data/lp/warrantyTerms';
+import { lifestyle } from '../../../data/lp/sitelinks';
+
+// Summarised from Gutterglove's "40 Year Limited Parts Warranty" (rev. 7/1/2025).
+const voidIf = [
+  'Improper installation, including contact with copper.',
+  'Removing or modifying materials or components in ways Gutterglove’s installation guides don’t allow.',
+  'Improper maintenance.',
+  'Moss or mildew buildup, tree sap, or insect and bird droppings on the gutter guard.',
+  'Roof life extension or preservation products, or paint overspray.',
+  'Settling, shrinkage or warping of the building, roof, gutters or fascia.',
+  'Hail, fire, windstorm, hurricane, tornado, blizzard or excessive snow, lightning, earthquake, or other acts of God.',
+  'Accidents, impact from objects, vandalism, misuse, abuse, or acts of war or violence.',
+  'Caustic conditions such as acid rain, harmful chemicals or salt spray, or other causes beyond Gutterglove’s control.',
+];
+---
+<Shell pageKey="warranty" closing="Questions about coverage?" closingText="Ask us at your free estimate and we’ll walk you through both warranties.">
+  <Fragment slot="hero">
+    <h1 id="lp-h1" class="lp-h1">Gutter Guard Warranty Protection in Bellevue</h1>
+    <div class="lps-pair">
+      <div class="lps-card">
+        <h3>{warranties.workmanship}</h3>
+        <p>From Olson. Covers guards that come loose and other problems caused by something we did wrong while installing.</p>
+      </div>
+      <div class="lps-card">
+        <h3>{warranties.manufacturer}</h3>
+        <p>From Gutterglove. Covers defective manufactured parts only. Not labor, removal, reinstallation, hardware or shipping.</p>
+      </div>
+    </div>
+    <p class="lps-note"><strong>Bellevue homeowners:</strong> {warranties.shorelineNote}</p>
+    <Pic image={lifestyle} class="lps-hero-photo lps-desk" eager />
+  </Fragment>
+
+  <section class="lp-section" aria-labelledby="h-mfr">
+    <div class="lp-wrap">
+      <span class="lp-eyebrow">From the manufacturer</span>
+      <h2 id="h-mfr" class="lp-h2">{product.brand} limited parts warranty</h2>
+      <dl class="lps-table">
+        {manufacturerPoints.map((p) => (
+          <div><dt>{p.k}</dt><dd>{p.v}</dd></div>
+        ))}
+      </dl>
+      <div class="lps-card lps-gap">
+        <h3>What voids the manufacturer warranty</h3>
+        <ul>
+          {voidIf.map((v) => <li>{v}</li>)}
+        </ul>
+        <p>This is a summary. Gutterglove’s document has the full terms and controls. <a href={warranties.manufacturerTermsUrl} target="_blank" rel="noopener">Read the manufacturer warranty (PDF)</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section lp-section--soft" aria-labelledby="h-work">
+    <div class="lp-wrap">
+      <span class="lp-eyebrow">From Olson</span>
+      <h2 id="h-work" class="lp-h2">{warranties.workmanship}</h2>
+      <div class="lps-stack">
+        {terms.map((s) => (
+          <div class="lps-card">
+            <h3>{s.title}</h3>
+            {s.intro && <p>{s.intro}</p>}
+            {s.items && <ul>{s.items.map((item) => <li>{item}</li>)}</ul>}
+            {s.outro && <p>{s.outro}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Shell>

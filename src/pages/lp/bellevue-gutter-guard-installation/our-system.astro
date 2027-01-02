@@ -1,0 +1,68 @@
+---
+import Shell from '../../../components/lp-sitelink/Shell.astro';
+import Pic from '../../../components/lp-sitelink/Pic.astro';
+import LpIcon from '../../../components/lp/LpIcon.astro';
+import { product, productImages as img, warranties } from '../../../data/lp/gutterGuard';
+import { lifestyle, base } from '../../../data/lp/sitelinks';
+---
+<Shell pageKey="our-system" closing="See if LeafBlaster Pro fits your home" closingText="We’ll measure your gutters, check that it suits them and give you a written quote.">
+  <Fragment slot="hero">
+    <span class="lp-brandmark"><img src={img.logo.src} width={img.logo.width} height={img.logo.height} decoding="async" alt={`${product.brand} logo`} /></span>
+    <h1 id="lp-h1" class="lp-h1">LeafBlaster Pro Gutter Guards for Bellevue Homes</h1>
+    <p class="lp-sub">Stainless-steel micro-mesh by {product.manufacturer}, professionally installed.</p>
+    <Pic image={img.meshCloseup} class="lps-hero-photo" eager />
+    <dl class="lp-specs lps-desk">
+      {product.specs.map((row) => (
+        <div><dt>{row.label}</dt><dd>{row.value}</dd></div>
+      ))}
+    </dl>
+  </Fragment>
+
+  <section class="lp-section" aria-labelledby="h-how">
+    <div class="lp-wrap lp-two">
+      <Pic image={img.howItWorks} />
+      <div>
+        <span class="lp-eyebrow">How it works</span>
+        <h2 id="h-how" class="lp-h2">Water goes through. Debris stays on top.</h2>
+        <p class="lp-lead">The fine stainless-steel mesh filters rainwater into the gutter while holding leaves and needles on the surface.</p>
+        <ul class="lp-benefits">
+          <li><LpIcon name="check" class="lp-ic" /> Stainless-steel micro-mesh construction</li>
+          <li><LpIcon name="check" class="lp-ic" /> Designed to keep leaves, pine needles and most debris out</li>
+          <li><LpIcon name="check" class="lp-ic" /> Rainwater passes through into the gutter</li>
+          <li><LpIcon name="check" class="lp-ic" /> <span>Less routine maintenance and cost. With gutter guards, it’s not normal for downspouts to clog, and unclogging one can be really expensive</span></li>
+          <li><LpIcon name="check" class="lp-ic" /> Can be installed on compatible existing gutter systems</li>
+        </ul>
+        <dl class="lp-specs">
+          {product.specs.map((row) => (
+            <div><dt>{row.label}</dt><dd>{row.value}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section lp-section--soft" aria-labelledby="h-pnw">
+    <div class="lp-wrap">
+      <span class="lp-eyebrow">Pacific Northwest weather</span>
+      <h2 id="h-pnw" class="lp-h2">Suited to long wet seasons and evergreen yards</h2>
+      <div class="lp-why">
+        <div class="lp-whyitem"><LpIcon name="drop" class="lp-ic" /><div><h3>Heavy seasonal rain</h3><p>Micro-mesh is built to let rain pass down through the surface instead of relying on water curving around a nose.</p></div></div>
+        <div class="lp-whyitem"><LpIcon name="leaf" class="lp-ic" /><div><h3>Fir and pine needles</h3><p>The fine mesh is designed to stop needles that slip through basic screens.</p></div></div>
+        <div class="lp-whyitem"><LpIcon name="clock" class="lp-ic" /><div><h3>Honest upkeep</h3><p>No guard is maintenance-free. Moss, sap or fine grit can collect on top, so an occasional rinse or check keeps water flowing.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" aria-labelledby="h-inst">
+    <div class="lp-wrap">
+      <span class="lp-eyebrow">Professional installation</span>
+      <h2 id="h-inst" class="lp-h2">Cleaned first, then installed neatly along the roofline</h2>
+      <p class="lp-lead">We inspect your gutters, clean them out, clear and flow-test the downspouts, then install the guards and check water flow.</p>
+      <div class="lps-pair">
+        <Pic image={lifestyle} sizes="(min-width: 640px) 550px, 100vw" />
+        <Pic image={img.installation} sizes="(min-width: 640px) 550px, 100vw" />
+      </div>
+      <p class="lps-note">Backed by our {warranties.workmanship} and Gutterglove’s {warranties.manufacturer} ({warranties.shorelineShort}). <a href={`${base}warranty/`}>See warranty details</a></p>
+    </div>
+  </section>
+</Shell>

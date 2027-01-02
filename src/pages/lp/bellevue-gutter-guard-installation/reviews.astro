@@ -1,0 +1,74 @@
+---
+import Shell from '../../../components/lp-sitelink/Shell.astro';
+import Pic from '../../../components/lp-sitelink/Pic.astro';
+import LpIcon from '../../../components/lp/LpIcon.astro';
+import { reviewStats, reviewWidget, productImages } from '../../../data/lp/gutterGuard';
+import { lifestyle } from '../../../data/lp/sitelinks';
+
+const stars = [0, 1, 2, 3, 4];
+---
+<Shell pageKey="reviews" closing="Ready to get your free estimate?" closingText="Tell us about your home. We’ll measure it and give you a written quote, with no obligation.">
+  <Fragment slot="hero">
+    <h1 id="lp-h1" class="lp-h1">Reviews of Olson Landscaping &amp; Pro Wash</h1>
+    <div class="lp-ratingbox">
+      <big>{reviewStats.rating}</big>
+      <div>
+        <span class="lp-stars" aria-label={`${reviewStats.rating} out of 5 stars`}>{stars.map(() => <LpIcon name="star" class="lp-ic" />)}</span>
+        <div style="font-size:.9rem;color:var(--lp-dim)">{reviewStats.count} Google reviews</div>
+      </div>
+      <div class="lp-links">
+        <a href={reviewStats.profileUrl} target="_blank" rel="noopener">Read our Google reviews</a>
+        <a href={reviewStats.writeUrl} target="_blank" rel="noopener">Leave a review</a>
+      </div>
+    </div>
+    <p class="lp-review-note">These reviews cover all of our exterior services, not only gutter guard installation.</p>
+    {reviewWidget.id && (
+      <div class="lp-widget" data-lp-widget={reviewWidget.src}>
+        <div id={`featurable-${reviewWidget.id}`} data-featurable-async></div>
+      </div>
+    )}
+  </Fragment>
+
+  <section class="lp-section lp-section--soft" aria-labelledby="h-exp">
+    <div class="lp-wrap">
+      <span class="lp-eyebrow">What you can expect from us</span>
+      <h2 id="h-exp" class="lp-h2">How we work on a gutter guard job</h2>
+      <div class="lp-why">
+        <div class="lp-whyitem"><LpIcon name="ruler" class="lp-ic" /><div><h3>Clear communication</h3><p>A written quote that says what’s included, and we show you anything we find before work starts.</p></div></div>
+        <div class="lp-whyitem"><LpIcon name="wrench" class="lp-ic" /><div><h3>Careful workmanship</h3><p>Gutters cleaned and downspouts flow-tested before the guards go on, backed by our 3-year workmanship warranty.</p></div></div>
+        <div class="lp-whyitem"><LpIcon name="check" class="lp-ic" /><div><h3>A clean finish</h3><p>We check water flow, walk the job with you and leave your property clean.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" aria-labelledby="h-sys">
+    <div class="lp-wrap">
+      <span class="lp-eyebrow">What we install</span>
+      <h2 id="h-sys" class="lp-h2">LeafBlaster Pro stainless-steel micro-mesh</h2>
+      <div class="lps-pair">
+        <Pic image={lifestyle} sizes="(min-width: 640px) 550px, 100vw" />
+        <Pic image={productImages.meshCloseup} sizes="(min-width: 640px) 550px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    // Third-party review widget: fetch it only when the visitor gets close.
+    (function () {
+      var box = document.querySelector('[data-lp-widget]');
+      if (!box) return;
+      var load = function () {
+        var s = document.createElement('script');
+        s.src = box.getAttribute('data-lp-widget');
+        s.charset = 'UTF-8';
+        s.async = true;
+        document.body.appendChild(s);
+      };
+      if (!('IntersectionObserver' in window)) return load();
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+      }, { rootMargin: '700px 0px' });
+      io.observe(box);
+    })();
+  </script>
+</Shell>

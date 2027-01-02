@@ -1,0 +1,205 @@
+---
+// Shared frame for the six Google Ads sitelink pages: header with the current
+// offer, hero + estimate form, trust strip, closing call to action, footer and
+// the phone bar. The header and scripts are copies of the ones inside
+// pages/lp/[slug].astro, which is left untouched.
+//
+// Slots: "hero" = what sits beside the form (above it on phones); default = sections.
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import LpLogo from '../lp/LpLogo.astro';
+import LpIcon from '../lp/LpIcon.astro';
+import LpForm from '../lp/LpForm.astro';
+import { SITE } from '../../data/site';
+import { businessName, promo, reviewStats, warranties } from '../../data/lp/gutterGuard';
+import { base, city, sitelinks, type SitelinkKey } from '../../data/lp/sitelinks';
+import css from '../../styles/lp-sitelink.css?raw';
+
+interface Props { pageKey: SitelinkKey; closing: string; closingText: string; }
+const { pageKey, closing, closingText } = Astro.props;
+const meta = sitelinks.find((s) => s.key === pageKey)!;
+const path = `${base}${pageKey}/`;
+
+// After the deadline a rebuild drops the offer; the inline script below hides
+// it for visitors who arrive before that rebuild.
+const promoOn = promo.enabled && Date.now() < Date.parse(promo.ends);
+
+const [wFirst, ...wRest] = warranties.workmanship.split(' ');
+const [mFirst] = warranties.manufacturer.split(' ');
+---
+<LandingLayout title={meta.title} description={meta.description} path={path}>
+  <style is:inline set:html={css}></style>
+  {promoOn && (
+    <script is:inline define:vars={{ ends: promo.ends }}>
+      if (Date.now() >= Date.parse(ends)) document.documentElement.classList.add('lp-promo-over');
+    </script>
+  )}
+
+  <header class:list={['lp-header', promoOn && 'lp-header--promo']}>
+    <div class="lp-wrap lp-header-grid">
+      <a class="lp-header-logo" href={path} aria-label={`${businessName} — gutter guard installation`}><LpLogo /></a>
+      <p class="lp-header-trust">
+        <strong>Licensed, bonded &amp; insured</strong>
+        <span>WA <span class="lp-reg-word">Contractor</span> Reg. {SITE.license}</span>
+      </p>
+      <div class="lp-header-actions">
+        <a class="lp-phone" href={SITE.phoneHref}><LpIcon name="phone" class="lp-ic" /> {SITE.phone}</a>
+        <a class:list={['lp-btn', 'lp-btn--primary', 'lp-header-est', promoOn && 'lp-std-only']} href="#estimate">Free Estimate</a>
+      </div>
+      {promoOn && (
+        <div class="lp-promo lp-promo-only" data-lp-promo={promo.ends} role="region" aria-label={promo.name}>
+          <div class="lp-promo-copy">
+            <p class="lp-promo-kicker">{promo.name} <span>· Ends {promo.endsShort}</span></p>
+            <p class="lp-promo-deal">
+              <strong>{promo.deal}</strong>
+              <span>{promo.what}<br />{promo.plus}</span>
+            </p>
+          </div>
+          <div class="lp-count" role="timer" aria-label="Time left in this offer">
+            <div><b data-lp-unit="d">--</b><span>Days</span></div>
+            <div><b data-lp-unit="h">--</b><span>Hours</span></div>
+            <div><b data-lp-unit="m">--</b><span>Minutes</span></div>
+            <div><b data-lp-unit="s">--</b><span>Seconds</span></div>
+          </div>
+          <a class="lp-btn lp-btn--gold" href="#estimate">{promo.cta}</a>
+        </div>
+      )}
+    </div>
+  </header>
+
+  <main id="lp-main">
+    <section class="lp-hero" aria-labelledby="lp-h1">
+      <div class="lp-wrap lp-hero-grid">
+        <div>
+          <slot name="hero" />
+        </div>
+        <div id="estimate" aria-label="Free estimate request">
+          {promoOn && (
+            <p class="lp-formoffer lp-promo-only"><strong>{promo.deal}</strong> <span>qualifying gutter guard installation + full gutter cleaning included.</span> <span class="lp-fo-by">Request your estimate by {promo.endsShort}.</span></p>
+          )}
+          <LpForm city={city.city} slug={`${city.slug}/${pageKey}`} idSuffix="top" />
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-trust" aria-label="Why homeowners trust us">
+      <div class="lp-wrap lp-trust-grid">
+        <div class="lp-trust-item"><LpIcon name="star" class="lp-ic" /><div><strong>{reviewStats.rating} on Google</strong><span>{reviewStats.count} reviews</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="shield" class="lp-ic" /><div><strong>Licensed, bonded &amp; insured</strong><span>Reg. {SITE.license}</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="pin" class="lp-ic" /><div><strong>Locally owned</strong><span>Lake Stevens, WA</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="wrench" class="lp-ic" /><div><strong>{wFirst}</strong><span>{wRest.join(' ')}</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="shield" class="lp-ic" /><div><strong>{mFirst} parts warranty</strong><span>10 yrs near shorelines</span></div></div>
+        <div class="lp-trust-item"><LpIcon name="check" class="lp-ic" /><div><strong>Free estimates</strong><span>No obligation</span></div></div>
+      </div>
+    </section>
+
+    <slot />
+
+    <section class="lp-final" aria-labelledby="lp-final-h">
+      <div class="lp-wrap">
+        {promoOn && <p class="lp-final-kicker lp-promo-only">{promo.name}<strong>{promo.deal}</strong><span>{promo.what} <br class="lp-br-m" />{promo.plus}</span></p>}
+        <h2 id="lp-final-h">{closing}</h2>
+        <p>{closingText}</p>
+        <div class="lp-ctas">
+          {promoOn && <a class="lp-btn lp-btn--gold lp-promo-only" href="#estimate">{promo.cta} <LpIcon name="arrow" class="lp-ic" /></a>}
+          <a class:list={['lp-btn', 'lp-btn--light', promoOn && 'lp-std-only']} href="#estimate">Get My Free Estimate <LpIcon name="arrow" class="lp-ic" /></a>
+          <a class="lp-btn lp-btn--ghost" href={SITE.phoneHref}><LpIcon name="phone" class="lp-ic" /> {SITE.phone}</a>
+        </div>
+        {promoOn && <p class="lp-final-terms lp-promo-only">{promo.terms}</p>}
+      </div>
+    </section>
+  </main>
+
+  <nav class="lps-more" aria-label="More about our gutter guards">
+    <div class="lp-wrap">
+      <p>More about our gutter guards</p>
+      <ul>
+        <li><a href={base}>Overview</a></li>
+        {sitelinks.filter((s) => s.key !== pageKey).map((s) => (
+          <li class:list={[s.key === 'special-offer' && 'lp-promo-only']}><a href={`${base}${s.key}/`}>{s.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+
+  <footer class="lp-footer">
+    <div class="lp-wrap">
+      <p>{businessName} · Lake Stevens, WA · WA Contractor Reg. {SITE.license}</p>
+      <p>Serving {city.city}, {city.nearby.join(', ')} &amp; the surrounding area · <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+      <p>LeafBlaster Pro and its logo are trademarks of their respective owner. We are an independent installation company.</p>
+      <p>© <span data-year>2027</span> {businessName}. <a href="/">olsonlandscapingprowash.com</a></p>
+    </div>
+  </footer>
+
+  <div class="lp-sticky" role="region" aria-label="Contact">
+    <a class="lp-btn lp-btn--call" href={SITE.phoneHref}><LpIcon name="phone" class="lp-ic" /> Call Now</a>
+    <a class="lp-btn lp-btn--primary" href="#estimate">
+      {promoOn ? (
+        <><span class="lp-promo-only">{promo.stickyCta}</span><span class="lp-std-only">Free Estimate</span></>
+      ) : 'Free Estimate'}
+    </a>
+  </div>
+
+  <script is:inline>
+    // Offer countdown to the same fixed deadline as the main landing page.
+    (function () {
+      var promo = document.querySelector('[data-lp-promo]');
+      if (!promo) return;
+      var end = Date.parse(promo.getAttribute('data-lp-promo'));
+      var timer;
+      var set = function (unit, n) {
+        promo.querySelector('[data-lp-unit="' + unit + '"]').textContent = n < 10 ? '0' + n : String(n);
+      };
+      var tick = function () {
+        var left = Math.floor((end - Date.now()) / 1000);
+        if (left <= 0) {
+          document.documentElement.classList.add('lp-promo-over');
+          clearInterval(timer);
+          return false;
+        }
+        set('d', Math.floor(left / 86400));
+        set('h', Math.floor(left / 3600) % 24);
+        set('m', Math.floor(left / 60) % 60);
+        set('s', left % 60);
+        return true;
+      };
+      if (tick()) timer = setInterval(tick, 1000);
+    })();
+  </script>
+
+  <script is:inline>
+    // Phones and tablets: tuck the bottom bar away whenever it would repeat or
+    // cover what is already on screen (header offer, the form, final buttons).
+    (function () {
+      var bar = document.querySelector('.lp-sticky');
+      if (!bar) return;
+      var offer = document.querySelector('.lp-promo .lp-btn');
+      var card = document.querySelector('.lp-formcard');
+      var last = document.querySelector('.lp-final .lp-ctas');
+      var queued = false;
+      var update = function () {
+        queued = false;
+        var vh = window.innerHeight;
+        var box = function (el) { return el && el.offsetHeight ? el.getBoundingClientRect() : null; };
+        var o = box(offer), c = box(card), f = box(last);
+        var off =
+          (o && o.bottom > 0) ||
+          (c && c.top < vh * 0.55 && c.bottom > vh * 0.5) ||
+          (f && f.top < vh - 40 && f.bottom > 0) ||
+          window.scrollY + vh >= document.documentElement.scrollHeight - 40 ||
+          (card && card.contains(document.activeElement));
+        bar.classList.toggle('lp-sticky--off', !!off);
+      };
+      var queue = function () {
+        if (!queued) { queued = true; window.requestAnimationFrame(update); }
+      };
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      window.addEventListener('load', queue);
+      document.addEventListener('focusin', update);
+      document.addEventListener('focusout', function () { setTimeout(update, 150); });
+      update();
+      document.body.classList.add('lp-bar-auto');
+    })();
+    document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+  </script>
+</LandingLayout>
